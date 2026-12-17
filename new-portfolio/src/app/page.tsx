@@ -31,12 +31,12 @@ export default function Home() {
           <Hero />
           <Foundation />
           <Numbers />
+          <ExperienceFlow />
           <WorkRail />
           <PixBand />
           <Lab />
           <PixBand variant="rev" />
           <AboutBand />
-          <ExperienceFlow />
           <PixBand variant="wht" />
           <Research />
           <ContactCta />

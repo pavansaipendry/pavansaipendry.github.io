@@ -10,9 +10,9 @@ export const siteConfig = {
 };
 
 export const navLinks = [
+  { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
   { label: "Lab", href: "#lab" },
-  { label: "Experience", href: "#experience" },
   { label: "Research", href: "#research" },
   { label: "Contact", href: "#contact" },
 ];

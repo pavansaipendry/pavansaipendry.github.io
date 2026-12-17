@@ -87,7 +87,8 @@ export function LiveChat() {
           body: JSON.stringify({ message: trimmed, history }),
         });
         if (!res.ok || !res.body) {
-          setLast("Something went wrong. Try again!");
+          const body = await res.json().catch(() => null);
+          setLast(res.status === 429 && body?.error ? body.error : "Something went wrong. Try again!");
           return;
         }
         const reader = res.body.getReader();
