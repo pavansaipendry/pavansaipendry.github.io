@@ -1,8 +1,8 @@
 const STATS = [
-  { value: "10+", label: "Projects shipped" },
-  { value: "02", label: "Peer-reviewed papers" },
-  { value: "7.3K", label: "Courses served" },
-  { value: "82%", label: "User approval" },
+  { value: "35x", label: "Faster replies from a live AI service I owned" },
+  { value: "27", label: "Production incidents I traced to the root cause" },
+  { value: "500+", label: "People using a model I trained and shipped" },
+  { value: "3.92", label: "GPA for my M.S. in Computer Science" },
 ];
 
 export function Numbers() {

@@ -30,12 +30,12 @@ export function Foundation() {
           </div>
           <div className="fnd-right">
             <h3 data-r>
-              Systems builder, fresh M.S. in hand. I took an AI campus assistant from idea to 7,300+ courses served,
-              published research along the way, and now I build the engines underneath, from scratch.
+              I&apos;ve written production code at LinkedIn, owned a live AI service at the University of Kansas from
+              design to on-call, and shipped a startup&apos;s product on my own in 3 months.
             </h3>
             <p className="body-copy" data-r style={{ ["--d" as string]: ".08s" }}>
-              Lately that means a retrieval pipeline serving a whole campus, an inference engine and a reasoning model
-              trained from zero, and UDITO, a Mac app that listens to meetings live.
+              What ties it together is systems that stay correct when something breaks: writes that never duplicate when
+              a worker crashes, releases that roll themselves back, and models I train, measure and serve myself.
             </p>
             <div data-r style={{ ["--d" as string]: ".14s" }}>
               <Btn label="See the work" href="#work" down ghost />

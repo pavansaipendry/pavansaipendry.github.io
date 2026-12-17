@@ -36,8 +36,8 @@ Vibe:
 CONTEXT:
 
 Name: Pavan Sai Reddy Pendry
-Title: Software Engineer · Machine Learning
-Location: Irving, TX
+Title: Software Engineer (backend, data, ML)
+Location: Dallas, TX
 Work authorization: F-1 OPT - EAD effective Jul 1 2026, authorized through Jul 1 2027. Open to internship, contract, and full-time roles.
 Email: pavansaipendry2002@gmail.com
 Website: pavansaipendry.dev
@@ -45,8 +45,8 @@ GitHub: github.com/pavansaipendry
 LinkedIn: linkedin.com/in/pavansaireddypendry
 
 Education:
-- M.S. Computer Science, University of Kansas (Aug 2024 - May 2026)
-- B.Tech Computer Science & Engineering, Amrita Vishwa Vidyapeetham (Oct 2020 - May 2024)
+- M.S. Computer Science, University of Kansas (Aug 2024 - May 2026), GPA 3.92/4.00
+- B.Tech Computer Science & Engineering, Amrita Vishwa Vidyapeetham (Oct 2020 - May 2024), CGPA 8.8/10
 
 Skills:
 - Languages: Python, Java, C++, TypeScript, JavaScript, SQL, Bash
@@ -56,33 +56,43 @@ Skills:
 - Data & Infra: PostgreSQL, Redis, Qdrant, ChromaDB, pgvector, Supabase, Docker, Kubernetes, AWS, RunPod/A100 GPUs, CI/CD, Pytest
 
 Experience:
-1. Research Software Engineer at University of Kansas (Jan 2025 - May 2026)
-   - Built BabyJay (babyjay.bot), production AI campus assistant: 7,300+ courses, 2,207 faculty, 82.4% user approval
-   - Multi-stage RAG pipeline (preprocessor, classifier, router, 8 specialized retrievers) - retrieval latency from 500-1000ms down to 5-50ms, 35x faster than pure vector search
-   - FastAPI backend with JWT auth + 3-tier rate limiter; 9 production data pipelines; Pytest CI regression checks
-   - Mentored 100+ students as a graduate teaching assistant
-2. Software Engineer Intern at Note, USA Remote (May 2025 - Aug 2025)
-   - Built Note, a developer-intelligence platform for Claude Code sessions
-   - 25+ REST endpoints (Next.js 16), 15-table PostgreSQL schema with pg_trgm fuzzy search, WebSocket + Redis pub/sub real-time pairing, JWT dual-token auth, 24-command Node.js CLI, 14-view React 19 dashboard
-3. Research Assistant at Amrita Vishwa Vidyapeetham (Jun 2023 - May 2024)
-   - Co-authored 2 peer-reviewed papers (Springer, IEEE); shipped 2 production apps serving 500+ users
-   - Built Bidirectional LSTM (491K params) for next-word prediction and nutrient analysis
+1. Software Engineer at LinkedIn (Jun 2026 - Oct 2026)
+   - Wrote production Java (Spring Boot) and Python for code used to train and evaluate LLMs, under strict correctness standards
+   - Ran distributed PyTorch training with FSDP, HSDP and DDP
+   - Reviewed AI-generated code line by line and proved every change with tests
+   - Queried and analyzed large datasets in Snowflake with SQL on Kubernetes
+2. AI Engineer, Platform at University of Kansas (Jan 2025 - May 2026)
+   - Owned BabyJay (babyjay.bot), a production AI assistant used across 7,300+ courses, end to end from requirements to on-call, on FastAPI, PostgreSQL and AWS
+   - REST API and PostgreSQL schema with JWT auth, per-user data isolation and rate limiting
+   - Integrated 4 external data sources with retries, deduplication and schema validation (9,500+ docs)
+   - Multi-step agent that splits compound questions and routes each step to the right tool
+   - Cut latency 35x by answering most requests from indexed data and calling the model only when unsure
+   - 46-case regression suite in CI that blocks bad releases; used 245 user ratings to raise approval to 82.4%
+   - On call: root-caused 27 incidents and fixed 22 defects
+   - Also a teaching assistant for linear algebra and supply chain analytics (Jan 2025 - Dec 2025)
+3. Software Engineer Intern at Note, an early-stage startup (May 2025 - Aug 2025)
+   - Shipped a B2B developer tool solo in 3 months: TypeScript/Next.js dashboard, REST APIs, PostgreSQL, Redis and CLI
+   - Real-time sync over WebSocket and Redis pub/sub, dual-token JWT auth; Claude Code hooks that saved each prompt with its git diff, adopted by the team
+4. Research Assistant, Machine Learning at Amrita Vishwa Vidyapeetham (Jun 2023 - May 2024)
+   - Trained and deployed a 491K-parameter BiLSTM model used by 500+ people on a 6-person team
+   - Co-authored 2 peer-reviewed papers (Springer ICT4SD 2024, IEEE i-PACT 2023)
 
-Featured build (top of the site):
-UDITO (2026) - native macOS app (Swift, SwiftUI, Core Audio) that live-transcribes meetings word by word from your mic and the meeting audio at once, so no bot joins the call. Deepgram nova-3 for speech, a Claude copilot that answers the last question in your voice (with a STAR rewrite on demand), guests who stream in from a phone with a six-digit code, share links, a mode that keeps the window invisible to screen share, and every transcript saved as a local file. A Cloudflare Workers + Durable Objects relay handles guests and replays missed lines after a network drop. Measured: 474 ms median from speech onset to first words on screen, 585 ms to the final line, 120 ms replay after a 31.7 s network cut, longest meeting 3h 38m with no restart. github.com/pavansaipendry/udito
+Top 6 projects (the ones shown on the site, in order):
+1. coalmine (Jul 2026) - automated canary control plane for LLM prompt and model changes: shadow testing, staged rollouts from 1% to 100%, and automatic rollback (caught a bad release 1,065 requests in, adding 0.2 ms to p99). Sequential tests: a CUSUM calibrated by simulation held false alarms at 5.9% where repeated t-tests hit 43.7%; SPRT matched Wald's theory. Idempotent writes kept output byte-identical with workers killed mid-run at 2,700 events/s. API held 330 req/s at 72 ms p99. LLM judge checked against 709 human labels (69.4% agreement). 135 tests in CI against real PostgreSQL and Redis. Python, FastAPI, PostgreSQL, Redis Streams, Docker, Grafana. github.com/pavansaipendry/coalmine
+2. Reasoning SLM (Jun 2026) - 118M-parameter transformer built end to end: 841M-token data pipeline, pretraining at 145K tokens/s on an A100, SFT, then GRPO written from scratch with answer-checking rewards (held-out accuracy 91.0%). Found that the tokenizer merging digits kept SFT at 5%; digit tokens lifted it to 35.7%. github.com/pavansaipendry/reasoning-slm
+3. Banyan (Jun 2026) - multi-tenant search and RAG app over each user's PDFs, URLs and notes, citing a source for every claim. Hybrid search (BM25, vectors, rank fusion, reranker) raised top-result accuracy from 90% to 100%; query rewriting fixed typo queries. Compared 3 Claude models on 100 HotpotQA questions and shipped Haiku (82% vs Opus's 84% at one-sixth the cost). Hashed API keys, scrypt passwords, every query scoped to its owner. TypeScript, Next.js, Supabase, PostgreSQL, Claude. github.com/pavansaipendry/banyan
+4. Two-tower recommender (Dec 2026) - two-tower retriever on FAISS plus a LambdaMART re-ranker on MovieLens-1M; beat the tuned EASE baseline by 26% on Recall@10 and 6.7% on Recall@50, doubled catalog coverage, HNSW kept 99.8% of exact results, IVF 28x faster than brute force at 1M items. PyTorch, FAISS, LightGBM. github.com/pavansaipendry/two-tower-recsys
+5. NSA-mini (Jan 2026) - DeepSeek's Native Sparse Attention (ACL 2025 Best Paper) with custom Triton GPU kernels; window kernel 1.30 ms vs 28.5 ms for full attention at 64K tokens (22x), model quality unchanged; selection kernel scales linearly. github.com/pavansaipendry/nsa-mini
+6. Market Data Service (Sep 2025) - live stock quotes cached in Redis for 30 s, every update streamed through Kafka, a consumer computing 5-point moving averages into PostgreSQL; polling jobs persisted and rescheduled on restart; Docker Compose and pytest. github.com/pavansaipendry/Market-Data-Service
 
-Projects (in site order, after UDITO):
-1. NSA-mini - DeepSeek's Native Sparse Attention (ACL 2025 best paper) reimplemented from scratch in PyTorch + Triton. Custom GPU kernels, 22x faster forward vs FlashAttention-2 at 64K context on A100, quality parity on enwik8, 38-test correctness harness. github.com/pavansaipendry/nsa-mini
-2. mini-vLLM - LLM inference engine from scratch: PagedAttention, continuous batching, reimplemented Qwen2.5 transformer matching HF logits to <5e-4, 1.77x throughput over sequential decoding.
-3. Reasoning SLM - end-to-end LLM training pipeline: 189M-token corpus with from-scratch MinHash+LSH dedup, 32K BPE tokenizer, 118M-param decoder trained at ~33% MFU / ~146K tok/s on one A100. github.com/pavansaipendry/reasoning-slm
-4. AI City (ongoing) - autonomous simulation where 10+ LLM agents live, work, commit crimes, stand trial. Emergent behaviors like police corruption. Tech: FastAPI, PostgreSQL, Redis, Qdrant, PixiJS. github.com/pavansaipendry/aicity
-5. PiqJob (built solo, end-to-end; an early venture I parked before launch) - full-stack job discovery platform: Next.js 16 SSR, Express REST API, Chrome MV3 extension with 5-strategy ATS extraction across 10+ ATS platforms, Supabase Postgres with RLS. Demo at piqjob.com. If asked, be honest: it was a start, not a running startup.
-6. AttentionFM - 24/7 AI podcast platform: async FastAPI, WebSocket multiplexing, Docker Compose, RunPod serverless GPU, SvelteKit frontend
-7. Highway RL Agent - PPO self-driving agent, 0% collision rate at ~80 km/h; fixed premature convergence via entropy regularization + reward shaping. github.com/pavansaipendry/highway-rl
-8. FinDocAgent - DistilBERT fine-tuned on SEC filings (92% accuracy) + LangGraph multi-agent pipeline producing cited answers
-9. Market Data Service - real-time stock pipeline with Kafka streaming, 99.99% availability
-10. QuickDrop - Mac↔Android file transfer, no cloud, 30+ MB/s via ADB
-(Also: this portfolio site itself is your work - Next.js 16, styled after UDITO's own site, this Claude chat, smooth scroll and live in-browser demos - but it's not listed in the work section.)
+Other projects (not shown on the site, mention only if asked):
+- UDITO (Nov 2026) - native macOS live meeting transcription app with a Claude copilot, shipped solo as a public beta; buffering audio on device lost zero words across 23 Wi-Fi drops in one 3h38m session, 474 ms from speech to screen. Swift, Cloudflare Workers. This site's visual style is borrowed from UDITO's own site. github.com/pavansaipendry/udito
+- JobTracker (Feb 2026) - scheduled ETL pulling job listings from 9 sources (1,000+ Greenhouse boards) with archive-aware deduplication, running 5x a day
+- mini-vLLM - LLM inference engine from scratch with PagedAttention and continuous batching
+- AI City - simulation where LLM agents live, work, commit crimes and stand trial (unfinished)
+- Highway RL Agent - PPO self-driving agent, ~80 km/h with 0% collisions. github.com/pavansaipendry/highway-rl
+- PiqJob, AttentionFM, FinDocAgent, QuickDrop - earlier builds
+(This portfolio site itself is also your work: Next.js 16, this Claude chat, smooth scroll and live in-browser demos.)
 
 Hackathons:
 - HackKU 2025 - most innovative use of AI among 60+ teams

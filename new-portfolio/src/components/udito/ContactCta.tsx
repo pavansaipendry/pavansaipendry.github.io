@@ -14,11 +14,11 @@ const P = {
 };
 
 const FLOW = [
-  { t: "Retrieval", l: "8%", top: "9.4%" },
-  { t: "Inference", l: "22.9%", top: "31.7%" },
-  { t: "Pretraining", l: "69.4%", top: "44.2%" },
-  { t: "Agents", l: "11.1%", top: "41.3%" },
-  { t: "Realtime audio", l: "26.7%", top: "71.7%" },
+  { t: "Backend", l: "8%", top: "9.4%" },
+  { t: "Data pipelines", l: "22.9%", top: "31.7%" },
+  { t: "Model training", l: "69.4%", top: "44.2%" },
+  { t: "Search", l: "11.1%", top: "41.3%" },
+  { t: "Streaming", l: "26.7%", top: "71.7%" },
   { t: "Production", l: "64.9%", top: "78%" },
 ];
 

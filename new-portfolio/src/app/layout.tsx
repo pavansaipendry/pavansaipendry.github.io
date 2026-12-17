@@ -18,23 +18,23 @@ const mono = Fragment_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pavan Sai Reddy Pendry | Software Engineer · Machine Learning",
+  title: "Pavan Sai Reddy Pendry | Software Engineer · Backend, Data, ML",
   description:
-    "Software engineer building AI systems that retrieve, reason, and ship - from paper to production.",
+    "Software engineer building backend systems, data pipelines and ML models that hold up in production.",
   metadataBase: new URL("https://pavansaipendry.dev"),
   openGraph: {
-    title: "Pavan Sai Reddy Pendry | Software Engineer · Machine Learning",
+    title: "Pavan Sai Reddy Pendry | Software Engineer · Backend, Data, ML",
     description:
-      "Software engineer building AI systems that retrieve, reason, and ship - from paper to production.",
+      "Software engineer building backend systems, data pipelines and ML models that hold up in production.",
     type: "website",
     url: "https://pavansaipendry.dev",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pavan Sai Reddy Pendry | Software Engineer · Machine Learning",
+    title: "Pavan Sai Reddy Pendry | Software Engineer · Backend, Data, ML",
     description:
-      "Software engineer building AI systems that retrieve, reason, and ship - from paper to production.",
+      "Software engineer building backend systems, data pipelines and ML models that hold up in production.",
     images: ["/og.png"],
   },
   icons: {

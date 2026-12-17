@@ -590,8 +590,10 @@ body {
   margin: 44px auto 0;
 }
 .tile {
-  width: 216px;
-  height: 150px;
+  width: 236px;
+  min-height: 170px;
+  padding: 22px 22px;
+  text-align: center;
   display: grid;
   place-items: center;
   align-content: center;
@@ -607,11 +609,10 @@ body {
   line-height: 1;
 }
 .tile span {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 17em;
 }
 .tile:hover {
   background: var(--blue-hover);
@@ -1593,7 +1594,11 @@ body {
   }
   .tile {
     width: 46%;
-    height: 118px;
+    min-height: 140px;
+    padding: 16px 12px;
+  }
+  .tile span {
+    font-size: 13px;
   }
   .tile b {
     font-size: 36px;

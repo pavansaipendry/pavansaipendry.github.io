@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Pavan Sai Reddy Pendry",
-  title: "Pavan Sai Reddy Pendry | Software Engineer · Machine Learning",
+  title: "Pavan Sai Reddy Pendry | Software Engineer · Backend, Data, ML",
   description:
-    "Software engineer building AI systems that retrieve, reason, and ship - from paper to production.",
+    "Software engineer building backend systems, data pipelines and ML models that hold up in production.",
   url: "https://pavansaipendry.dev",
   email: "pavansaipendry2002@gmail.com",
   github: "https://github.com/pavansaipendry",
@@ -10,9 +10,8 @@ export const siteConfig = {
 };
 
 export const navLinks = [
-  { label: "UDITO", href: "#udito" },
-  { label: "Lab", href: "#lab" },
   { label: "Work", href: "#work" },
+  { label: "Lab", href: "#lab" },
   { label: "Experience", href: "#experience" },
   { label: "Research", href: "#research" },
   { label: "Contact", href: "#contact" },
@@ -34,217 +33,124 @@ export const education = [
 export const skills = [
   {
     title: "Languages",
-    items: ["Python", "Java", "C++", "JavaScript", "SQL", "Scala", "Kotlin", "Haskell"],
+    items: ["Python", "Java", "TypeScript", "SQL"],
   },
   {
-    title: "Frameworks",
-    items: [
-      "React.js", "FastAPI", "Flask", "Django", "Pandas", "TensorFlow",
-      "PyTorch", "Keras", "Kafka", "LangChain", "Hugging Face", "Spring",
-    ],
+    title: "Backend",
+    items: ["Spring Boot", "FastAPI", "Next.js", "REST APIs", "Microservices", "Kafka", "Redis Streams", "WebSocket"],
   },
   {
-    title: "Cloud & DevOps",
-    items: [
-      "AWS", "S3", "Lambda", "EC2", "Snowflake", "Databricks",
-      "Docker", "Kubernetes", "GitHub Actions", "Jenkins", "Vercel",
-    ],
+    title: "Data",
+    items: ["PostgreSQL", "Snowflake", "Redis", "ETL pipelines", "Schema design", "Sequential testing (SPRT, CUSUM)"],
   },
   {
-    title: "AI / ML",
-    items: [
-      "RAG", "RLHF", "LLMs", "NLP", "Vector Embeddings",
-      "Semantic Search", "Prompt Engineering", "ETL Pipelines",
-    ],
+    title: "Machine learning",
+    items: ["PyTorch", "Pretraining", "SFT", "GRPO", "FSDP / DDP", "Triton / CUDA", "LightGBM", "FAISS"],
   },
   {
-    title: "Databases",
-    items: ["PostgreSQL", "MongoDB", "Redis", "Supabase", "DynamoDB", "ChromaDB", "SQLite"],
+    title: "Search & LLM apps",
+    items: ["RAG", "Hybrid search", "Reranking", "Agents and tool calling", "LLM evals"],
   },
   {
-    title: "Tools",
-    items: ["Power BI", "Tableau", "Postman", "Jupyter", "Grafana", "Streamlit", "Git"],
+    title: "Cloud & delivery",
+    items: ["AWS", "Docker", "Kubernetes", "CI/CD", "Grafana", "Staged rollouts", "On-call"],
   },
 ];
 
 export const experiences = [
   {
-    title: "Research Software Engineer",
+    title: "Software Engineer",
+    org: "LinkedIn",
+    date: "Jun 2026 - Oct 2026",
+    description:
+      "Wrote production Java (Spring Boot) and Python for code used to train and evaluate LLMs, where one subtle bug teaches a model the wrong behavior. Ran distributed PyTorch training with FSDP, HSDP and DDP, reviewed AI-generated code line by line and proved every change with tests, and analyzed large datasets in Snowflake with SQL on Kubernetes.",
+    tags: ["Java", "Spring Boot", "Python", "PyTorch", "Snowflake", "Kubernetes"],
+  },
+  {
+    title: "AI Engineer, Platform",
     org: "University of Kansas",
     date: "Jan 2025 - May 2026",
     liveUrl: "https://babyjay.bot",
     githubUrl: "https://github.com/pavansaipendry/BabyJay",
     description:
-      "Built BabyJay, a production AI campus assistant serving 7,300+ courses and 2,207 faculty with 82.4% user approval - a multi-stage RAG pipeline (8 specialized retrievers, 35x faster retrieval), a FastAPI backend with JWT auth and 3-tier rate limiting, and 9 production data pipelines with Pytest CI regression checks. Mentored 100+ students as a graduate teaching assistant.",
-    tags: ["Python", "FastAPI", "RAG", "ChromaDB", "Claude", "PostgreSQL", "Pytest"],
+      "Owned BabyJay, a production AI assistant used across 7,300+ courses, end to end, from design to on-call. Designed the REST API and PostgreSQL schema with JWT auth and per-user data isolation, pulled 4 unreliable data sources into 9,500+ documents with retries and validation, cut latency 35x, gated every release with a 46-case regression suite in CI, and root-caused 27 production incidents.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "AWS", "RAG", "CI/CD"],
   },
   {
     title: "Software Engineer Intern",
-    org: "Note · USA (Remote)",
+    org: "Note (early-stage startup)",
     date: "May 2025 - Aug 2025",
     description:
-      "Built Note, a developer-intelligence platform capturing and analyzing Claude Code sessions: 25+ REST endpoints in Next.js 16 App Router, a 15-table PostgreSQL schema with pg_trgm fuzzy search, a WebSocket + Redis pub/sub server for real-time CLI-to-web pairing, JWT dual-token auth, a 24-command Node.js CLI, and a 14-view React 19 dashboard.",
-    tags: ["Next.js 16", "PostgreSQL", "Redis", "WebSocket", "Node.js", "React 19"],
+      "Shipped a B2B developer tool solo in 3 months, owning the TypeScript dashboard, REST APIs, PostgreSQL, Redis and CLI. Built real-time sync over WebSocket and Redis pub/sub, secured with dual-token JWT auth.",
+    tags: ["TypeScript", "Next.js", "PostgreSQL", "Redis", "WebSocket"],
   },
   {
-    title: "Research Assistant",
+    title: "Research Assistant, Machine Learning",
     org: "Amrita Vishwa Vidyapeetham",
     date: "Jun 2023 - May 2024",
     description:
-      "Co-authored 2 peer-reviewed papers (Springer LNNS ICT4SD 2024, IEEE i-PACT 2023) and shipped 2 production apps in Python, React, and PostgreSQL serving 500+ users; built a Bidirectional LSTM (491K parameters, TensorFlow) for next-word prediction and nutrient analysis.",
-    tags: ["Python", "TensorFlow", "React", "PostgreSQL", "AWS"],
+      "Trained and deployed a 491K-parameter BiLSTM model used by 500+ people on a 6-person research team, and co-authored 2 peer-reviewed papers (Springer ICT4SD 2024, IEEE i-PACT 2023).",
+    tags: ["Python", "TensorFlow", "NLP"],
   },
 ];
 
-/* Featured build. Every number here comes from UDITO's own README and
-   bench/README.md (measured 2026-11-25 and from the app log). */
-export const featured = {
-  title: "UDITO",
-  date: "2026",
-  kicker: "Live meeting intelligence on your Mac",
-  description:
-    "A native macOS app that live-transcribes meetings word by word. It hears your mic and the meeting audio at once, so no bot joins the call. A built-in copilot answers the last question in your voice, guests stream in from a phone with a six-digit code, and every transcript is saved as a file on your Mac.",
-  tags: ["Swift", "SwiftUI", "Core Audio", "Deepgram nova-3", "Claude", "Cloudflare Workers", "Durable Objects"],
-  github: "https://github.com/pavansaipendry/udito",
-  features: ["Live transcript", "Copilot", "STAR answers", "Guest sessions", "Share links", "Invisible to screen share", "Local vault"],
-  stats: [
-    { value: "474 ms", label: "Speech onset to first words on screen (median)" },
-    { value: "585 ms", label: "End of speech to final line (median)" },
-    { value: "3h 38m", label: "Longest meeting with no restart" },
-    { value: "120 ms", label: "Replay of missed lines after a 31.7 s network cut" },
-  ],
-};
-
+/* The top 6. Every figure below comes from Pavan's own resumes (Dec 2026). */
 export const projects = [
   {
     number: "01",
-    title: "NSA-mini",
+    title: "coalmine",
     date: "2026",
     description:
-      "I rebuilt DeepSeek's award-winning attention idea from scratch - the trick that lets AI models read very long text without slowing down. My GPU code runs the key part 22x faster than the standard approach.",
-    tags: ["PyTorch", "Triton", "CUDA", "A100", "FlashAttention", "GQA"],
-    github: "https://github.com/pavansaipendry/nsa-mini",
-    category: ["ai"],
-    ongoing: false,
-    images: [],
-    accent: "#7c5cfc",
+      "Tests a new LLM prompt or model on live traffic before users see it, then rolls it out in stages or rolls it back on its own. It caught a bad release 1,065 requests in, and kept every record exact with workers killed mid-run at 2,700 events a second.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Redis Streams", "Docker", "Grafana"],
+    github: "https://github.com/pavansaipendry/coalmine",
   },
   {
     number: "02",
-    title: "mini-vLLM",
-    date: "2026",
-    description:
-      "The engine that runs AI models, built from scratch. It manages GPU memory in small pages so many people can chat with a model at once - nothing wasted, nobody waiting in line. Same core idea as vLLM.",
-    tags: ["Python", "PyTorch", "Triton", "PagedAttention", "Qwen2.5"],
-    category: ["ai"],
-    ongoing: false,
-    images: [],
-    accent: "#38bdf8",
-  },
-  {
-    number: "03",
     title: "Reasoning SLM",
     date: "2026",
     description:
-      "I trained my own small language model from zero - gathered the data, cleaned it, built the tokenizer, and taught a 118M-parameter model to reason about math and code. Every stage of the pipeline is mine.",
-    tags: ["PyTorch", "RunPod", "A100", "BPE", "Pretraining", "GRPO"],
+      "A 118M-parameter language model I built end to end: an 841M-token data pipeline, pretraining on an A100, fine-tuning, then reinforcement learning I wrote from scratch that took held-out accuracy to 91%.",
+    tags: ["PyTorch", "A100", "Pretraining", "SFT", "GRPO"],
     github: "https://github.com/pavansaipendry/reasoning-slm",
-    category: ["ai"],
-    ongoing: true,
-    images: [],
-    accent: "#a3e635",
+  },
+  {
+    number: "03",
+    title: "Banyan",
+    date: "2026",
+    description:
+      "Upload PDFs, pages and notes, ask questions, and get answers that cite their sources, with each user's data kept private. Hybrid search lifted top-result accuracy from 90% to 100%, and testing 3 Claude models showed Haiku nearly matched Opus at one-sixth the cost.",
+    tags: ["TypeScript", "Next.js", "PostgreSQL", "Supabase", "Claude"],
+    github: "https://github.com/pavansaipendry/banyan",
   },
   {
     number: "04",
-    title: "AI City",
-    date: "2025 - Present",
+    title: "Two-tower recommender",
+    date: "2026",
     description:
-      "An autonomous AI city. Agents live their own lives - they work, make friends, commit crimes, and stand trial. Nobody scripts them; the drama just emerges on its own.",
-    tags: ["Claude API", "FastAPI", "PostgreSQL", "Redis", "Qdrant", "PixiJS", "Python"],
-    github: "https://github.com/pavansaipendry/aicity",
-    category: ["ai", "fullstack"],
-    ongoing: true,
-    images: ["/projects/aicity.svg"],
-    accent: "#fa4D43",
+      "A recommender that finds and ranks movies for each user, built the way production systems are: a two-tower retriever, FAISS search and a LambdaMART re-ranker. It beat the strongest tuned baseline by 26% on top-10 recall, and its search ran 28x faster than brute force at a million items.",
+    tags: ["PyTorch", "FAISS", "LightGBM"],
+    github: "https://github.com/pavansaipendry/two-tower-recsys",
   },
   {
     number: "05",
-    title: "PiqJob",
-    date: "2025",
+    title: "NSA-mini",
+    date: "2026",
     description:
-      "Built solo, end-to-end. A Chrome extension that notices job listings while you browse and saves them to your dashboard automatically - no copy-pasting, no spreadsheets.",
-    tags: ["Next.js 16", "TypeScript", "Chrome MV3", "Supabase", "Node.js"],
-    live: "https://piqjob.com",
-    category: ["fullstack"],
-    ongoing: false,
-    images: ["/projects/piqjob.svg"],
-    accent: "#e879f9",
+      "DeepSeek's Native Sparse Attention (ACL 2025 Best Paper) rebuilt with my own GPU kernels. At 64K tokens the key kernel runs 22x faster than full attention, with model quality unchanged.",
+    tags: ["Python", "Triton", "CUDA", "PyTorch"],
+    github: "https://github.com/pavansaipendry/nsa-mini",
   },
   {
     number: "06",
-    title: "AttentionFM",
-    date: "2025",
-    description:
-      "A 24/7 AI radio station. AI hosts hold live conversations on any topic, around the clock - you tune in like a podcast that never stops.",
-    tags: ["SvelteKit", "FastAPI", "WebSocket", "Claude", "Docker", "RunPod"],
-    category: ["ai", "fullstack"],
-    ongoing: false,
-    images: [],
-    accent: "#fb7185",
-  },
-  {
-    number: "07",
-    title: "Highway RL Agent",
-    date: "2026",
-    description:
-      "An AI driver that taught itself to drive through pure trial and error - crash, learn, repeat. Now it cruises highway traffic at ~80 km/h with zero collisions.",
-    tags: ["Python", "PyTorch", "Stable-Baselines3", "Gymnasium", "PPO"],
-    github: "https://github.com/pavansaipendry/highway-rl",
-    category: ["ai"],
-    ongoing: false,
-    images: [],
-    accent: "#facc15",
-  },
-  {
-    number: "08",
-    title: "FinDocAgent",
-    date: "2025",
-    description:
-      "An AI that reads dense financial filings so you don't have to. Ask it a question, it answers with citations - so you can check every claim against the original document.",
-    tags: ["PyTorch", "Hugging Face", "LangGraph", "LangChain", "pgvector"],
-    category: ["ai"],
-    ongoing: false,
-    images: [],
-    accent: "#2dd4bf",
-  },
-  {
-    number: "09",
     title: "Market Data Service",
     date: "2025",
     description:
-      "A service that watches stock prices in real time - it fetches live quotes, remembers them for instant answers, and streams every price change as it happens.",
-    tags: ["FastAPI", "Kafka", "PostgreSQL", "Redis", "Docker"],
+      "Pulls live stock quotes, streams every price change through Kafka, and computes moving averages into PostgreSQL. Quotes are cached in Redis to spare the provider's rate limits, and scheduled jobs survive restarts.",
+    tags: ["Python", "FastAPI", "Kafka", "Redis", "PostgreSQL", "Docker"],
     github: "https://github.com/pavansaipendry/Market-Data-Service",
-    category: ["data", "fullstack"],
-    ongoing: false,
-    images: ["/projects/marketdata.svg"],
-    accent: "#FBB833",
-  },
-  {
-    number: "10",
-    title: "QuickDrop",
-    date: "2025",
-    description:
-      "Send big files between your Mac and Android in seconds. Scan a QR code, drop the file, done - no cloud, no accounts, no ads.",
-    tags: ["Python", "Flask", "JavaScript", "ADB"],
-    github: "https://github.com/pavansaipendry/QuickDrop",
-    category: ["fullstack"],
-    ongoing: false,
-    images: ["/projects/quickdrop.svg"],
-    accent: "#34d399",
   },
 ];
-
 
 export const publications = [
   {

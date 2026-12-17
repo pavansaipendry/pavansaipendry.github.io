@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="u-foot">
       <div className="wrap">
         <div className="foot-grid">
-          <p className="pitch">Software Engineer · Machine Learning. Building AI systems from paper to production.</p>
+          <p className="pitch">Software engineer · Backend, data and ML. Building systems that hold up in production.</p>
           <div className="foot-col">
             <h5>Sections</h5>
             {navLinks.map((l) => (

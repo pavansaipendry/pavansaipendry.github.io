@@ -11,8 +11,8 @@ export function Hero() {
         <HeroNet hostSelector=".hero" />
       </div>
       <div className="wrap hero-top mono" data-r>
-        <span>Irving, TX</span>
-        <span className="hide-m">Software engineer · AI / ML</span>
+        <span>Dallas, TX</span>
+        <span className="hide-m">Software engineer · Backend · Data · ML</span>
       </div>
       <div className="wrap hero-body">
         <span className="mono tag" data-r>
@@ -22,11 +22,11 @@ export function Hero() {
           From paper to production
         </h1>
         <p className="hero-sub" data-r style={{ ["--d" as string]: ".16s" }}>
-          {siteConfig.description.replace(" - from paper to production.", ".")} Latest build: <b>UDITO</b>, live
-          meeting intelligence for the Mac.
+          {siteConfig.description} Most recently at <b>LinkedIn</b>, writing the Java and Python that LLMs are
+          trained on.
         </p>
         <div className="hero-cta" data-r style={{ ["--d" as string]: ".24s" }}>
-          <Btn label="See UDITO" href="#udito" down />
+          <Btn label="See the work" href="#work" down />
           <Btn label="Talk to me live" href="#contact" ghost />
         </div>
       </div>

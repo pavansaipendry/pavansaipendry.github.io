@@ -7,16 +7,12 @@ import { Btn } from "./Btn";
 
 /* Which line-art motif each project gets. */
 const MOTIF: Record<string, number> = {
-  "NSA-mini": 0,
-  "mini-vLLM": 1,
+  coalmine: 4,
   "Reasoning SLM": 2,
-  "AI City": 5,
-  PiqJob: 2,
-  AttentionFM: 3,
-  "Highway RL Agent": 4,
-  FinDocAgent: 5,
+  Banyan: 5,
+  "Two-tower recommender": 1,
+  "NSA-mini": 0,
   "Market Data Service": 3,
-  QuickDrop: 1,
 };
 
 /** Sticky horizontal rail: cards ride in from the right and grow as they cross. */
@@ -105,12 +101,12 @@ export function WorkRail() {
               Work
             </span>
             <h2 data-r style={{ ["--d" as string]: ".08s", marginTop: 26 }}>
-              Ten more things I&apos;ve shipped
+              Six I&apos;d put my name on
             </h2>
           </div>
           <p className="body-copy" data-r style={{ ["--d" as string]: ".14s" }}>
-            Inference engines, models trained from zero, agents and the services around them. Keep scrolling and they
-            ride past one by one.
+            Backend systems, data pipelines, search and models trained from scratch, each with measured results. Keep
+            scrolling and they ride past one by one.
           </p>
         </div>
       </div>
@@ -121,27 +117,18 @@ export function WorkRail() {
               <article key={p.title} className="pcard">
                 <div className="ptop">
                   <span className="ptag">{p.date}</span>
-                  {p.ongoing ? <span className="pnum active">In progress</span> : <span className="pnum">{p.number}</span>}
+                  <span className="pnum">{p.number}</span>
                 </div>
                 <Part i={MOTIF[p.title] ?? Number(p.number)} />
                 <div className="pbd">
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
                   <div className="pstack">{p.tags.join(" · ")}</div>
-                  {("github" in p && p.github) || ("live" in p && p.live) ? (
-                    <div className="plinks">
-                      {"live" in p && p.live ? (
-                        <a href={p.live} target="_blank" rel="noopener noreferrer">
-                          Live ↗
-                        </a>
-                      ) : null}
-                      {"github" in p && p.github ? (
-                        <a href={p.github} target="_blank" rel="noopener noreferrer">
-                          Code ↗
-                        </a>
-                      ) : null}
-                    </div>
-                  ) : null}
+                  <div className="plinks">
+                    <a href={p.github} target="_blank" rel="noopener noreferrer">
+                      Code ↗
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
