@@ -1,43 +1,110 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { experiences } from "@/lib/data";
 import { flowLines } from "./fx";
 
-const L2 =
-  "M 2918 232 H 1294 Q 1258 232 1258 268 V 586 Q 1258 622 1222 622 H 829 Q 793 622 793 658 V 1006 Q 793 1042 757 1042 H 384 Q 348 1042 348 1078 V 1426 Q 348 1462 312 1462 H 164 Q 128 1462 128 1498 V 1762 Q 128 1798 92 1798 H 40";
-const L1 =
-  "M 2900 250 H 1264 Q 1240 250 1240 274 V 616 Q 1240 640 1216 640 H 799 Q 775 640 775 664 V 1036 Q 775 1060 751 1060 H 354 Q 330 1060 330 1084 V 1456 Q 330 1480 306 1480 H 134 Q 110 1480 110 1504 V 1792 Q 110 1816 86 1816 H 40";
+type Pt = [number, number];
+
+// Rounded orthogonal polyline through the given corner points.
+function rounded(pts: Pt[], r = 24): string {
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [px, py] = pts[i - 1];
+    const [x, y] = pts[i];
+    const [nx, ny] = pts[i + 1];
+    const rad = Math.min(r, Math.hypot(x - px, y - py) / 2, Math.hypot(nx - x, ny - y) / 2);
+    const ax = x - Math.sign(x - px) * rad;
+    const ay = y - Math.sign(y - py) * rad;
+    const bx = x + Math.sign(nx - x) * rad;
+    const by = y + Math.sign(ny - y) * rad;
+    d += ` L ${ax} ${ay} Q ${x} ${y} ${bx} ${by}`;
+  }
+  const last = pts[pts.length - 1];
+  return d + ` L ${last[0]} ${last[1]}`;
+}
+
+// Build a staircase that enters from the right, drops beside each card
+// (to its left, where the marker sits) and crosses only in the gaps between cards.
+function buildPaths(section: HTMLElement): { d1: string; d2: string; w: number; h: number } | null {
+  const wrap = section.querySelector<HTMLElement>(".wrap");
+  const cards = Array.from(section.querySelectorAll<HTMLElement>(".uc"));
+  if (!wrap || !cards.length) return null;
+  const w = section.clientWidth;
+  const h = section.clientHeight;
+  const boxes = cards.map((c) => ({
+    x: wrap.offsetLeft + c.offsetLeft,
+    y: wrap.offsetTop + c.offsetTop,
+    b: wrap.offsetTop + c.offsetTop + c.offsetHeight,
+  }));
+  const make = (off: number): string => {
+    const gx = (i: number) => boxes[i].x - 26 + 3 - off; // marker centre, shifted per line
+    const pts: Pt[] = [];
+    const firstGap = boxes[0].y - Math.min(110, boxes[0].y * 0.5);
+    pts.push([w + 20, firstGap - off], [gx(0), firstGap - off]);
+    for (let i = 0; i < boxes.length - 1; i++) {
+      const mid = (boxes[i].b + boxes[i + 1].y) / 2 - off;
+      pts.push([gx(i), mid], [gx(i + 1), mid]);
+    }
+    const tail = Math.min(h - 30, boxes[boxes.length - 1].b + 90) - off;
+    pts.push([gx(boxes.length - 1), tail], [-20, tail]);
+    return rounded(pts);
+  };
+  return { d1: make(0), d2: make(18), w, h };
+}
 
 export function ExperienceFlow() {
+  const sec = useRef<HTMLElement>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const [geo, setGeo] = useState<{ d1: string; d2: string; w: number; h: number } | null>(null);
+
   useEffect(() => {
-    if (!svg.current) return;
-    return flowLines(svg.current, (r) =>
-      Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / Math.max(1, r.height - innerHeight * 0.3)))
-    );
+    const el = sec.current;
+    if (!el) return;
+    let raf = 0;
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const g = buildPaths(el);
+        setGeo((prev) => (prev && g && prev.d1 === g.d1 && prev.d2 === g.d2 ? prev : g));
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
+  useEffect(() => {
+    if (!svg.current || !geo) return;
+    return flowLines(
+      svg.current,
+      (r) => Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / Math.max(1, r.height - innerHeight * 0.3))),
+      { fromStart: true }
+    );
+  }, [geo]);
+
   return (
-    <section id="experience">
-      <svg ref={svg} className="uc-lines" viewBox="0 0 1440 1900" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="ucTailFade" x1="0" y1="0" x2="170" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#000" />
-            <stop offset="1" stopColor="#fff" />
-          </linearGradient>
-          <mask id="ucLineMask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="4000" height="2100">
-            <rect x="-100" y="-100" width="4000" height="2100" fill="#fff" />
-            <rect x="0" y="-100" width="170" height="2100" fill="url(#ucTailFade)" />
-          </mask>
-        </defs>
-        <g mask="url(#ucLineMask)">
-          <path className="l2" d={L2} />
-          <path className="l1" d={L1} />
-          <path className="d2" d={L2} />
-          <path className="d1" d={L1} />
-        </g>
-      </svg>
+    <section id="experience" ref={sec}>
+      {geo ? (
+        <svg
+          ref={svg}
+          className="uc-lines fit"
+          viewBox={`0 0 ${geo.w} ${geo.h}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <g>
+            <path className="l2" d={geo.d2} />
+            <path className="l1" d={geo.d1} />
+            <path className="d2" d={geo.d2} />
+            <path className="d1" d={geo.d1} />
+          </g>
+        </svg>
+      ) : null}
       <div className="wrap">
         <div className="sec-head">
           <span className="mono tag" data-r>

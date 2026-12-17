@@ -42,7 +42,9 @@ export function WorkRail() {
         cards = [];
         return;
       }
-      startX = innerWidth - Math.min(innerWidth * 0.24, 380);
+      // First card lines up with the section heading, so the pinned frame is full from the start.
+      const pad = Math.min(56, Math.max(20, innerWidth * 0.034));
+      startX = Math.max(0, (innerWidth - 1480) / 2) + pad;
       travel = Math.max(0, startX - (innerWidth - prail!.scrollWidth));
       ptrack!.style.height = `${innerHeight + travel}px`;
       cards = Array.from(prail!.children as HTMLCollectionOf<HTMLElement>).map((el) => ({

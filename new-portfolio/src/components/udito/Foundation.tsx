@@ -12,50 +12,56 @@ export function Foundation() {
   useEffect(() => {
     if (!svg.current) return;
     return flowLines(svg.current, (r) =>
-      Math.min(1, Math.max(0, (innerHeight * 0.5 - r.height * 0.25 - r.top) / (innerHeight * 1.2)))
+      Math.min(1, Math.max(0, (innerHeight * 0.95 - r.top) / (innerHeight * 0.8)))
     );
   }, []);
 
   return (
     <section className="foundation" id="about">
-      <svg ref={svg} className="fnd-lines" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="fndTailFade" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#000" />
-            <stop offset="1" stopColor="#fff" />
-          </linearGradient>
-          <mask id="fndLineMask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="4000" height="1200">
-            <rect x="-100" y="-100" width="4000" height="1200" fill="#fff" />
-            <rect x="0" y="-100" width="420" height="1200" fill="url(#fndTailFade)" />
-          </mask>
-        </defs>
-        <g mask="url(#fndLineMask)">
-          <path className="l2" d={L2} />
-          <path className="l1" d={L1} />
-          <path className="d2" d={L2} />
-          <path className="d1" d={L1} />
-        </g>
-      </svg>
       <div className="wrap">
-        <span className="mono tag" data-r>
-          About
-        </span>
-        <h2 data-r style={{ ["--d" as string]: ".08s", marginTop: 26, maxWidth: "11em" }}>
-          I build the engines underneath
-        </h2>
-        <div className="fnd-right">
-          <h3 data-r>
-            Systems builder, fresh M.S. in hand. I took an AI campus assistant from idea to 7,300+ courses served,
-            published research along the way, and now I build the engines underneath, from scratch.
-          </h3>
-          <p className="body-copy" data-r style={{ ["--d" as string]: ".08s" }}>
-            Lately that means a retrieval pipeline serving a whole campus, an inference engine and a reasoning model
-            trained from zero, and UDITO, a Mac app that listens to meetings live.
-          </p>
-          <div data-r style={{ ["--d" as string]: ".14s" }}>
-            <Btn label="See the work" href="#work" down ghost />
+        <div className="fnd-grid">
+          <div>
+            <span className="mono tag" data-r>
+              About
+            </span>
+            <h2 data-r style={{ ["--d" as string]: ".08s" }}>
+              I build the engines underneath
+            </h2>
+          </div>
+          <div className="fnd-right">
+            <h3 data-r>
+              Systems builder, fresh M.S. in hand. I took an AI campus assistant from idea to 7,300+ courses served,
+              published research along the way, and now I build the engines underneath, from scratch.
+            </h3>
+            <p className="body-copy" data-r style={{ ["--d" as string]: ".08s" }}>
+              Lately that means a retrieval pipeline serving a whole campus, an inference engine and a reasoning model
+              trained from zero, and UDITO, a Mac app that listens to meetings live.
+            </p>
+            <div data-r style={{ ["--d" as string]: ".14s" }}>
+              <Btn label="See the work" href="#work" down ghost />
+            </div>
           </div>
         </div>
+      </div>
+      <div className="fnd-flow" aria-hidden="true">
+        <svg ref={svg} className="fnd-lines" viewBox="0 0 1440 1000" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fndTailFade" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#000" />
+              <stop offset="1" stopColor="#fff" />
+            </linearGradient>
+            <mask id="fndLineMask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="4000" height="1200">
+              <rect x="-100" y="-100" width="4000" height="1200" fill="#fff" />
+              <rect x="0" y="-100" width="420" height="1200" fill="url(#fndTailFade)" />
+            </mask>
+          </defs>
+          <g mask="url(#fndLineMask)">
+            <path className="l2" d={L2} />
+            <path className="l1" d={L1} />
+            <path className="d2" d={L2} />
+            <path className="d1" d={L1} />
+          </g>
+        </svg>
       </div>
     </section>
   );

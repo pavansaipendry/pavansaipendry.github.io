@@ -197,10 +197,16 @@ export function HeroNet({ hostSelector }: { hostSelector: string }) {
         const ang = (lb.i / N) * Math.PI * 2 + rot;
         const co = Math.cos(ang);
         const si = Math.sin(ang);
-        c.textAlign = co > 0.25 ? "left" : co < -0.25 ? "right" : "center";
+        const str = `${lb.text}...`;
+        const tw = c.measureText(str).width;
+        const ax = cx + co * (R + 16);
+        // anchor as before, then keep the whole label inside the canvas on narrow screens
+        let lx = co > 0.25 ? ax : co < -0.25 ? ax - tw : ax - tw / 2;
+        lx = Math.max(4, Math.min(W - 4 - tw, lx));
+        c.textAlign = "left";
         c.textBaseline = si > 0.5 ? "top" : si < -0.5 ? "bottom" : "middle";
         c.fillStyle = `rgba(255,255,255,${(0.62 * a).toFixed(3)})`;
-        c.fillText(`${lb.text}...`, cx + co * (R + 16), cy + si * (R + 16));
+        c.fillText(str, lx, cy + si * (R + 16));
       });
 
       // nucleus

@@ -39,7 +39,7 @@ body {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
-.ud a {
+:where(.ud a) {
   color: inherit;
   text-decoration: none;
 }
@@ -106,6 +106,14 @@ body {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 90;
+  transition: background-color 0.35s var(--ease);
+}
+/* once the page scrolls, the header takes the color of the section under it so content never shows through */
+.u-head.solid {
+  background-color: var(--head-bg, rgba(4, 74, 179, 0.86));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--head-line, rgba(255, 255, 255, 0.08));
 }
 .head-inner {
   display: flex;
@@ -485,27 +493,50 @@ body {
 /* ============ FOUNDATION + FLOW LINES ============ */
 .ud .foundation {
   position: relative;
-  padding: 16vh 0 20vh;
+  padding: 18vh 0 0;
   overflow: clip;
 }
 .foundation .wrap {
   position: relative;
   z-index: 2;
 }
-.fnd-right {
-  max-width: 600px;
-  margin-left: auto;
-  margin-top: 30vh;
+.fnd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 96px);
+  align-items: start;
+}
+.fnd-grid h2 {
+  margin-top: 26px;
+  max-width: 9em;
 }
 .fnd-right h3 {
-  font-size: clamp(26px, 2.5vw, 40px);
+  font-size: clamp(24px, 2.3vw, 38px);
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.18;
 }
 .fnd-right p {
-  margin: 20px 0 30px;
+  margin: 22px 0 30px;
 }
-.fnd-lines,
+/* the tracer lines run in their own band under the text, from the right edge down to the left */
+.fnd-flow {
+  position: relative;
+  height: clamp(220px, 34vh, 380px);
+  margin-top: clamp(30px, 6vh, 70px);
+}
+.fnd-flow .fnd-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.fnd-lines path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
 .uc-lines {
   position: absolute;
   top: 0;
@@ -515,6 +546,11 @@ body {
   pointer-events: none;
   z-index: 1;
   overflow: visible;
+}
+.uc-lines.fit {
+  left: 0;
+  right: auto;
+  width: 100%;
 }
 .fnd-lines path,
 .uc-lines path,
@@ -1236,7 +1272,7 @@ body {
 }
 .cta-box {
   color: var(--blue);
-  padding: clamp(44px, 7vh, 96px) 0 0;
+  padding-top: clamp(44px, 7vh, 96px);
 }
 .cta-box .tag {
   color: rgba(4, 74, 179, 0.6);
@@ -1508,13 +1544,13 @@ body {
   .foot-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .fnd-right {
-    margin-top: 10vh;
+  .fnd-grid {
+    grid-template-columns: 1fr;
   }
   .ud .foundation {
-    padding: 12vh 0;
+    padding: 12vh 0 8vh;
   }
-  .fnd-lines,
+  .fnd-flow,
   .uc-lines,
   .cta-lines {
     display: none;
@@ -1524,7 +1560,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 24px;
-    padding: 40px 0 60px;
+    padding: 40px clamp(20px, 3.4vw, 56px) 60px;
   }
   .cta-flow .fl {
     position: static;
@@ -1541,8 +1577,8 @@ body {
     display: none !important;
   }
   .viz {
-    top: 42%;
-    width: min(92vw, 64vh);
+    top: 30%;
+    width: min(84vw, 50vh);
     opacity: 0.8;
   }
   .viz canvas {

@@ -131,7 +131,11 @@ export function pixBand(band: HTMLElement, startAt: (bandTop: number, vh: number
  * Flow lines: bright tracers (.d1 / .d2) ride the faint rails with scroll.
  * progressFor(svgRect) maps the section's position to 0..1.
  */
-export function flowLines(svg: SVGSVGElement, progressFor: (r: DOMRect) => number): () => void {
+export function flowLines(
+  svg: SVGSVGElement,
+  progressFor: (r: DOMRect) => number,
+  opts: { fromStart?: boolean } = {}
+): () => void {
   const tracers = Array.from(svg.querySelectorAll<SVGPathElement>(".d1, .d2"));
   const lens = tracers.map((p) => p.getTotalLength());
   const SEG = 300;
@@ -152,7 +156,7 @@ export function flowLines(svg: SVGSVGElement, progressFor: (r: DOMRect) => numbe
     prog += (progressFor(r) - prog) * Math.min(1, 4.8 * dt);
     const rightOff = Math.max(0, (window.innerWidth - 1480) / 2);
     tracers.forEach((p, i) => {
-      const prefix = Math.max(0, starts[i] - 1440 - rightOff);
+      const prefix = opts.fromStart ? 0 : Math.max(0, starts[i] - 1440 - rightOff);
       const head = prefix + (lens[i] + SEG + 300 - prefix) * prog - (p.classList.contains("d2") ? LEAD : 0);
       p.style.strokeDashoffset = `${SEG - head}`;
     });
