@@ -146,7 +146,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       >
         <div
           ref={progressBarRef}
-          className="h-full bg-gradient-to-r from-accent via-purple-400 to-blue-400 origin-left will-change-transform"
+          className="h-full bg-white origin-left will-change-transform"
         />
       </div>
     </LenisContext.Provider>

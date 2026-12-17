@@ -1,29 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, Space_Mono, Playfair_Display, Archivo } from "next/font/google";
+import { Inter_Tight, Fragment_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
+import "./udito.css";
 
-const inter = Inter({
+/* UDITO sets in PP Neue Montreal (licensed). Inter Tight is its own documented fallback. */
+const sans = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-ud-sans",
 });
 
-const archivo = Archivo({
+const mono = Fragment_Mono({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-display",
-  axes: ["wdth"],
-});
-
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-ud-mono",
 });
 
 export const metadata: Metadata = {
@@ -47,7 +38,7 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   icons: {
-    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a0a0f'/><text x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%237c5cfc' letter-spacing='1'>PSR</text></svg>",
+    icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23044ab3'/><text x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff' letter-spacing='1'>PSR</text></svg>",
   },
 };
 
@@ -58,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${spaceMono.variable} ${playfair.variable} ${archivo.variable} font-sans antialiased`}>
+      <body className={`${sans.variable} ${mono.variable} antialiased`}>
         <a href="#main" className="skip-link">
           Skip to content
         </a>

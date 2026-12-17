@@ -84,11 +84,13 @@ export function CommandPalette() {
 
   const commands: Command[] = [
     // Navigation
+    { id: "udito", label: "UDITO", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#udito"), keywords: "udito featured mac app meetings" },
+    { id: "lab", label: "The lab", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#lab"), keywords: "lab demos live" },
+    { id: "projects", label: "Work", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#work"), keywords: "projects portfolio work" },
     { id: "about", label: "About", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#about"), keywords: "about me" },
-    { id: "skills", label: "Skills & Tools", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#skills"), keywords: "skills tools tech stack" },
+    { id: "skills", label: "Skills & Tools", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#skills"), keywords: "skills tools tech stack education" },
     { id: "experience", label: "Experience", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#experience"), keywords: "experience work job" },
-    { id: "projects", label: "Projects", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#projects"), keywords: "projects portfolio work" },
-    { id: "research", label: "Research & Publications", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#publications"), keywords: "research publications papers" },
+    { id: "research", label: "Research & Publications", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#research"), keywords: "research publications papers" },
     { id: "contact", label: "Contact", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#contact"), keywords: "contact email reach" },
     // External
     { id: "github", label: "GitHub", section: "Links", icon: <LinkIcon />, action: () => { setOpen(false); window.open(siteConfig.github, "_blank"); }, keywords: "github code" },

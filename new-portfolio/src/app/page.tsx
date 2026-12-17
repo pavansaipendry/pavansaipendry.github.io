@@ -1,44 +1,50 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Navbar } from "@/components/Navbar";
-import { HeroScene } from "@/components/HeroScene";
+import { useEffect } from "react";
 import { SmoothScrollProvider } from "@/components/SmoothScroll";
-import { PageLoader } from "@/components/PageLoader";
-import { CustomCursor } from "@/components/CustomCursor";
-import { ChatPill } from "@/components/ChatPill";
+import { Header } from "@/components/udito/Header";
+import { Hero } from "@/components/udito/Hero";
+import { Foundation } from "@/components/udito/Foundation";
+import { Numbers } from "@/components/udito/Numbers";
+import { PixBand } from "@/components/udito/PixBand";
+import { FeaturedUdito } from "@/components/udito/FeaturedUdito";
+import { Lab } from "@/components/udito/Lab";
+import { WorkRail } from "@/components/udito/WorkRail";
+import { AboutBand } from "@/components/udito/AboutBand";
+import { ExperienceFlow } from "@/components/udito/ExperienceFlow";
+import { Research } from "@/components/udito/Research";
+import { ContactCta } from "@/components/udito/ContactCta";
+import { SiteFooter } from "@/components/udito/SiteFooter";
+import { reveals } from "@/components/udito/fx";
 
-/* ── Lazy-loaded scenes (below the fold) ───────────────────────────────── */
-const Manifesto = dynamic(() => import("@/components/Manifesto").then((m) => ({ default: m.Manifesto })));
-const WorkChapters = dynamic(() => import("@/components/WorkChapters").then((m) => ({ default: m.WorkChapters })));
-const AboutChapter = dynamic(() => import("@/components/AboutChapter").then((m) => ({ default: m.AboutChapter })));
-const ExperienceList = dynamic(() => import("@/components/ExperienceList").then((m) => ({ default: m.ExperienceList })));
-const PublicationsList = dynamic(() => import("@/components/PublicationsList").then((m) => ({ default: m.PublicationsList })));
-const Contact = dynamic(() => import("@/components/Contact").then((m) => ({ default: m.Contact })));
-const Footer = dynamic(() => import("@/components/Footer").then((m) => ({ default: m.Footer })));
 const CommandPalette = dynamic(() => import("@/components/CommandPalette").then((m) => ({ default: m.CommandPalette })));
 
 export default function Home() {
+  useEffect(() => reveals(document), []);
+
   return (
-    <>
-      <PageLoader />
-      <CustomCursor />
-      <div className="grain" aria-hidden />
-      <SmoothScrollProvider>
-        <CommandPalette />
-        <ChatPill />
-        <Navbar />
-        <main id="main" className="relative z-10">
-          <HeroScene />
-          <Manifesto />
-          <WorkChapters />
-          <AboutChapter />
-          <ExperienceList />
-          <PublicationsList />
-          <Contact />
+    <SmoothScrollProvider>
+      <CommandPalette />
+      <div className="ud">
+        <Header />
+        <main id="main">
+          <Hero />
+          <Foundation />
+          <Numbers />
+          <PixBand />
+          <FeaturedUdito />
+          <Lab />
+          <PixBand variant="rev" />
+          <WorkRail />
+          <AboutBand />
+          <ExperienceFlow />
+          <PixBand variant="wht" />
+          <Research />
+          <ContactCta />
         </main>
-        <Footer />
-      </SmoothScrollProvider>
-    </>
+        <SiteFooter />
+      </div>
+    </SmoothScrollProvider>
   );
 }

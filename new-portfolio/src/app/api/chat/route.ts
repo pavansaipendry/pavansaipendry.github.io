@@ -68,7 +68,10 @@ Experience:
    - Co-authored 2 peer-reviewed papers (Springer, IEEE); shipped 2 production apps serving 500+ users
    - Built Bidirectional LSTM (491K params) for next-word prediction and nutrient analysis
 
-Projects (in site order):
+Featured build (top of the site):
+UDITO (2026) - native macOS app (Swift, SwiftUI, Core Audio) that live-transcribes meetings word by word from your mic and the meeting audio at once, so no bot joins the call. Deepgram nova-3 for speech, a Claude copilot that answers the last question in your voice (with a STAR rewrite on demand), guests who stream in from a phone with a six-digit code, share links, a mode that keeps the window invisible to screen share, and every transcript saved as a local file. A Cloudflare Workers + Durable Objects relay handles guests and replays missed lines after a network drop. Measured: 474 ms median from speech onset to first words on screen, 585 ms to the final line, 120 ms replay after a 31.7 s network cut, longest meeting 3h 38m with no restart. github.com/pavansaipendry/udito
+
+Projects (in site order, after UDITO):
 1. NSA-mini - DeepSeek's Native Sparse Attention (ACL 2025 best paper) reimplemented from scratch in PyTorch + Triton. Custom GPU kernels, 22x faster forward vs FlashAttention-2 at 64K context on A100, quality parity on enwik8, 38-test correctness harness. github.com/pavansaipendry/nsa-mini
 2. mini-vLLM - LLM inference engine from scratch: PagedAttention, continuous batching, reimplemented Qwen2.5 transformer matching HF logits to <5e-4, 1.77x throughput over sequential decoding.
 3. Reasoning SLM - end-to-end LLM training pipeline: 189M-token corpus with from-scratch MinHash+LSH dedup, 32K BPE tokenizer, 118M-param decoder trained at ~33% MFU / ~146K tok/s on one A100. github.com/pavansaipendry/reasoning-slm
@@ -79,7 +82,7 @@ Projects (in site order):
 8. FinDocAgent - DistilBERT fine-tuned on SEC filings (92% accuracy) + LangGraph multi-agent pipeline producing cited answers
 9. Market Data Service - real-time stock pipeline with Kafka streaming, 99.99% availability
 10. QuickDrop - Mac↔Android file transfer, no cloud, 30+ MB/s via ADB
-(Also: this portfolio site itself is your work - Next.js 16, interactive terminal, this Claude chat, custom scroll engine - but it's not listed in the work section.)
+(Also: this portfolio site itself is your work - Next.js 16, styled after UDITO's own site, this Claude chat, smooth scroll and live in-browser demos - but it's not listed in the work section.)
 
 Hackathons:
 - HackKU 2025 - most innovative use of AI among 60+ teams

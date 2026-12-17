@@ -10,10 +10,11 @@ export const siteConfig = {
 };
 
 export const navLinks = [
-  { label: "Work", href: "#projects" },
-  { label: "About", href: "#about" },
+  { label: "UDITO", href: "#udito" },
+  { label: "Lab", href: "#lab" },
+  { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Research", href: "#publications" },
+  { label: "Research", href: "#research" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -94,6 +95,25 @@ export const experiences = [
     tags: ["Python", "TensorFlow", "React", "PostgreSQL", "AWS"],
   },
 ];
+
+/* Featured build. Every number here comes from UDITO's own README and
+   bench/README.md (measured 2026-11-25 and from the app log). */
+export const featured = {
+  title: "UDITO",
+  date: "2026",
+  kicker: "Live meeting intelligence on your Mac",
+  description:
+    "A native macOS app that live-transcribes meetings word by word. It hears your mic and the meeting audio at once, so no bot joins the call. A built-in copilot answers the last question in your voice, guests stream in from a phone with a six-digit code, and every transcript is saved as a file on your Mac.",
+  tags: ["Swift", "SwiftUI", "Core Audio", "Deepgram nova-3", "Claude", "Cloudflare Workers", "Durable Objects"],
+  github: "https://github.com/pavansaipendry/udito",
+  features: ["Live transcript", "Copilot", "STAR answers", "Guest sessions", "Share links", "Invisible to screen share", "Local vault"],
+  stats: [
+    { value: "474 ms", label: "Speech onset to first words on screen (median)" },
+    { value: "585 ms", label: "End of speech to final line (median)" },
+    { value: "3h 38m", label: "Longest meeting with no restart" },
+    { value: "120 ms", label: "Replay of missed lines after a 31.7 s network cut" },
+  ],
+};
 
 export const projects = [
   {
