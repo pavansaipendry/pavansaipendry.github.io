@@ -74,7 +74,7 @@ Experience:
    - Integrated 4 external data sources with retries, deduplication and schema validation (9,500+ docs)
    - Multi-step agent that splits compound questions and routes each step to the right tool
    - Cut latency 35x by answering most requests from indexed data and calling the model only when unsure
-   - 46-case regression suite in CI that blocks bad releases; used 245 user ratings to raise approval to 82.4%
+   - 46-case RAG evaluation suite in CI (precision, recall, MRR, groundedness) that blocks bad releases, holding 93% entity precision; used 245 user ratings to raise approval to 82.4%
    - On call: root-caused 27 incidents and fixed 22 defects
    - Also a teaching assistant for linear algebra and supply chain analytics (Jan 2025 - Dec 2025)
 3. Software Engineer Intern at Note, an early-stage startup (May 2025 - Aug 2025)
@@ -86,7 +86,7 @@ Experience:
 
 ${KNOWLEDGE}
 Resumes (downloadable on the site):
-- Combined SWE + ML: /resume/Pavan_Pendry_Resume.pdf
+- Main (AI engineer, the Résumé button): /resume/Pavan_Pendry_Resume.pdf
 - Gen AI: /resume/Pavan_Pendry_GenAI_Resume.pdf
 
 `;

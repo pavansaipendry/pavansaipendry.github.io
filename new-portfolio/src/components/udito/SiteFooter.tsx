@@ -33,10 +33,10 @@ export function SiteFooter() {
           </div>
           <div className="foot-col">
             <h5>Résumé</h5>
-            <a href="/resume/Pavan_Pendry_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/resume/Pavan_Pendry_Resume.pdf?v=20261220" target="_blank" rel="noopener noreferrer">
               SWE + ML
             </a>
-            <a href="/resume/Pavan_Pendry_GenAI_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/resume/Pavan_Pendry_GenAI_Resume.pdf?v=20261220" target="_blank" rel="noopener noreferrer">
               Gen AI
             </a>
           </div>

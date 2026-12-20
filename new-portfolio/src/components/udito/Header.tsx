@@ -81,7 +81,7 @@ export function Header() {
           <button type="button" className="kbd-hint hide-m" onClick={openPalette} aria-label="Open command menu">
             ⌘K
           </button>
-          <Btn small label="Résumé" href="/resume/Pavan_Pendry_Resume.pdf" external />
+          <Btn small label="Résumé" href="/resume/Pavan_Pendry_Resume.pdf?v=20261220" external />
         </div>
       </div>
     </header>
