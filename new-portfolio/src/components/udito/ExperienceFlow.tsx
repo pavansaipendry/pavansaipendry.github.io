@@ -12,11 +12,13 @@ type Pt = [number, number];
  *   its text (right side while arriving from the right, otherwise left side) and cross in the gaps;
  * - around the last card they wrap the way Pavan sketched it: across its top, down its right side
  *   in a big soft curve, round the bottom and out to the left through a 170px fade;
- * - the second wire is a true parallel 18px away, so the pair never crosses on any turn.
+ * - the second wire is the first one moved 18px right and 18px up, with corners 12px rounder, exactly
+ *   as UDITO pairs its wires (l2 = l1 + (18, -18), radius 24 and 36). That makes the two swap sides
+ *   and cross at the bends, the woven look of UDITO's lines.
  */
-const GAP = 18; // distance between the two wires
-const R_STEP = 30; // centreline corner radius on the staircase (wires get 21 and 39)
-const R_WRAP = 110; // centreline corner radius around the last card
+const GAP = 18; // how far the second wire sits right of and above the first
+const R_STEP = 24; // corner radius on the staircase, as UDITO (the second wire gets 36)
+const R_WRAP = 110; // corner radius around the last card (the second wire gets 122)
 const LANE_RIGHT = 44; // gap between a card's text and a lane on its right
 const LANE_LEFT = 74; // gap between a card's left edge and a lane on its left (clears the marker)
 const WRAP_RIGHT = 84; // gap between the last card's text and the wrap on its right
@@ -110,7 +112,11 @@ function buildPaths(section: HTMLElement): { d1: string; d2: string; w: number; 
   }
   const tail = Math.min(h - 40, last.bottom + WRAP_BELOW);
   cs.push({ p: [lanes[n - 1], tail], r: wrap ? R_WRAP : R_STEP }, { p: [-40, tail], r: 0 });
-  return { d1: offsetPath(cs, -GAP / 2), d2: offsetPath(cs, GAP / 2), w, h };
+  const moved: Corner[] = cs.map((c, i) => ({
+    p: [i === 0 || i === cs.length - 1 ? c.p[0] : c.p[0] + GAP, c.p[1] - GAP] as Pt,
+    r: c.r + 12,
+  }));
+  return { d1: offsetPath(cs, 0), d2: offsetPath(moved, 0), w, h };
 }
 
 export function ExperienceFlow() {
