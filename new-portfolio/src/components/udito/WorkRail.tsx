@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { projects } from "@/lib/data";
 import { Part } from "./Parts";
+import { ProjectDiagram, hasDiagram } from "./ProjectDiagram";
 import { Btn } from "./Btn";
 
 /* Which line-art motif each project gets. */
@@ -119,7 +120,7 @@ export function WorkRail() {
                   <span className="ptag">{p.date}</span>
                   <span className="pnum">{p.number}</span>
                 </div>
-                <Part i={MOTIF[p.title] ?? Number(p.number)} />
+                {hasDiagram(p.title) ? <ProjectDiagram title={p.title} /> : <Part i={MOTIF[p.title] ?? Number(p.number)} />}
                 <div className="pbd">
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
