@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import { projects } from "@/lib/data";
+import { labProjects, projects } from "@/lib/data";
 import { Hud } from "./Hud";
 
 const demo = (load: () => Promise<ComponentType>) => dynamic(load, { ssr: false });
@@ -26,13 +26,13 @@ export function Lab() {
             </h2>
           </div>
           <p className="body-copy" data-r style={{ ["--d" as string]: ".14s" }}>
-            Two of the projects above, each shown as a small simulation that runs in your browser. Same ideas as the
-            real code, at a size a page can hold.
+            Two experiments shown as small simulations that run in your browser: the training run behind Reasoning SLM,
+            and the sparse attention kernels from NSA-mini. Same ideas as the real code, at a size a page can hold.
           </p>
         </div>
         <div className="lab-grid">
           {DEMOS.map(({ title, label, C }, i) => {
-            const p = projects.find((x) => x.title === title);
+            const p = [...projects, ...labProjects].find((x) => x.title === title);
             if (!p) return null;
             return (
               <article key={title} className="lab-item" data-r style={{ ["--d" as string]: `${0.05 * (i % 2)}s` }}>

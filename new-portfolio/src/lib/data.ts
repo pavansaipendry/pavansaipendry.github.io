@@ -49,7 +49,7 @@ export const skills = [
   },
   {
     title: "Search & LLM apps",
-    items: ["RAG", "Hybrid search", "Reranking", "Agents and tool calling", "LLM evals"],
+    items: ["RAG", "Hybrid search", "Reranking", "MCP", "Agents and tool calling", "LLM evals"],
   },
   {
     title: "Cloud & delivery",
@@ -94,10 +94,28 @@ export const experiences = [
   },
 ];
 
-/* The top 6. Every figure below comes from Pavan's own resumes (Dec 2026). */
-export const projects = [
+export type Project = {
+  number: string;
+  title: string;
+  date: string;
+  description: string;
+  tags: string[];
+  github?: string;
+};
+
+/* The top 6. Figures come from Pavan's resumes and the repos' READMEs (gpuops: scores after the Dec 18 leak fix). */
+export const projects: Project[] = [
   {
     number: "01",
+    title: "gpuops",
+    date: "2026",
+    description:
+      "An MCP server that lets an AI agent launch, watch, diagnose and roll back ML training runs, with a cost approval before anything is spent. I fine-tuned a 3B model on 4 GPUs to name what broke in a failing run: it gets 83% right on test data, against 42% for the untuned model. When I found a label leak inflating the scores, I fixed it and re-scored every model.",
+    tags: ["Python", "MCP", "PyTorch", "QLoRA", "Modal", "Ollama", "OpenTelemetry"],
+    github: "https://github.com/pavansaipendry/gpuops",
+  },
+  {
+    number: "02",
     title: "coalmine",
     date: "2026",
     description:
@@ -106,7 +124,7 @@ export const projects = [
     github: "https://github.com/pavansaipendry/coalmine",
   },
   {
-    number: "02",
+    number: "03",
     title: "Reasoning SLM",
     date: "2026",
     description:
@@ -115,7 +133,15 @@ export const projects = [
     github: "https://github.com/pavansaipendry/reasoning-slm",
   },
   {
-    number: "03",
+    number: "04",
+    title: "Two-tower recommender",
+    date: "2026",
+    description:
+      "A recommender that finds and ranks movies for each user, built the way production systems are: a two-tower retriever, FAISS search and a LambdaMART re-ranker. It beat the strongest tuned baseline by 26% on top-10 recall, and its search ran 28x faster than brute force at a million items.",
+    tags: ["PyTorch", "FAISS", "LightGBM"],
+  },
+  {
+    number: "05",
     title: "Banyan",
     date: "2026",
     description:
@@ -124,31 +150,26 @@ export const projects = [
     github: "https://github.com/pavansaipendry/banyan",
   },
   {
-    number: "04",
-    title: "Two-tower recommender",
+    number: "06",
+    title: "chem-extract",
     date: "2026",
     description:
-      "A recommender that finds and ranks movies for each user, built the way production systems are: a two-tower retriever, FAISS search and a LambdaMART re-ranker. It beat the strongest tuned baseline by 26% on top-10 recall, and its search ran 28x faster than brute force at a million items.",
-    tags: ["PyTorch", "FAISS", "LightGBM"],
-    github: "https://github.com/pavansaipendry/two-tower-recsys",
+      "Pulls exact quantities out of handwritten and scanned chemistry notes, quoting the source for each one, and flags anything unclear instead of guessing. On 200 test pages it flagged 406 of the 407 unclear fields and got every unflagged field right, for about $0.16 a page.",
+    tags: ["Python", "Vision models", "RAG", "ChromaDB"],
+    github: "https://github.com/pavansaipendry/chem-extract",
   },
+];
+
+/* Projects shown only as live demos in the lab, not in the top 6. */
+export const labProjects: Project[] = [
   {
-    number: "05",
+    number: "",
     title: "NSA-mini",
     date: "2026",
     description:
       "DeepSeek's Native Sparse Attention (ACL 2025 Best Paper) rebuilt with my own GPU kernels. At 64K tokens the key kernel runs 22x faster than full attention, with model quality unchanged.",
     tags: ["Python", "Triton", "CUDA", "PyTorch"],
     github: "https://github.com/pavansaipendry/nsa-mini",
-  },
-  {
-    number: "06",
-    title: "Market Data Service",
-    date: "2025",
-    description:
-      "Pulls live stock quotes, streams every price change through Kafka, and computes moving averages into PostgreSQL. Quotes are cached in Redis to spare the provider's rate limits, and scheduled jobs survive restarts.",
-    tags: ["Python", "FastAPI", "Kafka", "Redis", "PostgreSQL", "Docker"],
-    github: "https://github.com/pavansaipendry/Market-Data-Service",
   },
 ];
 

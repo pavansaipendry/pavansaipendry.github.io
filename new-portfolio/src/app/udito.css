@@ -1026,6 +1026,13 @@ body {
 .pcard .plinks a:hover {
   border-color: var(--white);
 }
+.pcard .plinks span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
 .pcard.fill {
   background: var(--white);
   border-color: var(--white);

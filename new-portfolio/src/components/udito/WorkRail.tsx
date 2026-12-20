@@ -7,12 +7,12 @@ import { Btn } from "./Btn";
 
 /* Which line-art motif each project gets. */
 const MOTIF: Record<string, number> = {
+  gpuops: 1,
   coalmine: 4,
   "Reasoning SLM": 2,
+  "Two-tower recommender": 0,
   Banyan: 5,
-  "Two-tower recommender": 1,
-  "NSA-mini": 0,
-  "Market Data Service": 3,
+  "chem-extract": 3,
 };
 
 /** Sticky horizontal rail: cards ride in from the right and grow as they cross. */
@@ -125,9 +125,13 @@ export function WorkRail() {
                   <p>{p.description}</p>
                   <div className="pstack">{p.tags.join(" · ")}</div>
                   <div className="plinks">
-                    <a href={p.github} target="_blank" rel="noopener noreferrer">
-                      Code ↗
-                    </a>
+                    {p.github ? (
+                      <a href={p.github} target="_blank" rel="noopener noreferrer">
+                        Code ↗
+                      </a>
+                    ) : (
+                      <span>Private repo</span>
+                    )}
                   </div>
                 </div>
               </article>
