@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { flowLines } from "./fx";
+import { scrollTracer } from "./fx";
 import { Btn } from "./Btn";
 
 const L2 =
@@ -13,9 +13,7 @@ export function Foundation() {
   const svg = useRef<SVGSVGElement>(null);
   useEffect(() => {
     if (!svg.current) return;
-    return flowLines(svg.current, (r) =>
-      Math.min(1, Math.max(0, (innerHeight * 0.5 - r.height * 0.25 - r.top) / (innerHeight * 1.2)))
-    );
+    return scrollTracer(svg.current);
   }, []);
 
   return (

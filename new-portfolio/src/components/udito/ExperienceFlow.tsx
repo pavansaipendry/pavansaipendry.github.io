@@ -2,41 +2,67 @@
 
 import { useEffect, useRef, useState } from "react";
 import { experiences } from "@/lib/data";
-import { flowLines } from "./fx";
+import { scrollTracer } from "./fx";
 
 type Pt = [number, number];
 
-// Rounded orthogonal polyline through the given corner points.
-function rounded(pts: Pt[], r = 24): string {
+/*
+ * Two parallel wires around the experience cards, in UDITO's line style:
+ * - they enter off the right edge above the first card, step down beside each card without crossing
+ *   its text (right side while arriving from the right, otherwise left side) and cross in the gaps;
+ * - around the last card they wrap the way Pavan sketched it: across its top, down its right side
+ *   in a big soft curve, round the bottom and out to the left through a 170px fade;
+ * - the second wire is a true parallel 18px away, so the pair never crosses on any turn.
+ */
+const GAP = 18; // distance between the two wires
+const R_STEP = 30; // centreline corner radius on the staircase (wires get 21 and 39)
+const R_WRAP = 110; // centreline corner radius around the last card
+const LANE_RIGHT = 44; // gap between a card's text and a lane on its right
+const LANE_LEFT = 74; // gap between a card's left edge and a lane on its left (clears the marker)
+const WRAP_RIGHT = 84; // gap between the last card's text and the wrap on its right
+const WRAP_BELOW = 70; // gap under the last card before the wires turn left
+
+type Corner = { p: Pt; r: number };
+
+const dirOf = (a: Pt, b: Pt): Pt => [Math.sign(b[0] - a[0]), Math.sign(b[1] - a[1])];
+// side of travel the second wire sits on: above when heading right, right when heading down, below when heading left
+const normalOf = (d: Pt): Pt => [d[1], -d[0]];
+
+/* The centreline offset by `off` (positive = normal side), with each corner's radius adjusted so the
+   two wires stay concentric. */
+function offsetPath(cs: Corner[], off: number): string {
+  const pts: Pt[] = [];
+  const rs: number[] = [];
+  for (let i = 0; i < cs.length; i++) {
+    const p = cs[i].p;
+    const din = i > 0 ? dirOf(cs[i - 1].p, p) : dirOf(p, cs[i + 1].p);
+    const dout = i < cs.length - 1 ? dirOf(p, cs[i + 1].p) : din;
+    const nin = normalOf(din);
+    const nout = normalOf(dout);
+    const same = nin[0] === nout[0] && nin[1] === nout[1];
+    const n: Pt = same ? nin : [nin[0] + nout[0], nin[1] + nout[1]];
+    pts.push([p[0] + n[0] * off, p[1] + n[1] * off]);
+    // turning toward the offset side puts this wire on the inside of the bend
+    const towardNormal = dout[0] * nin[0] + dout[1] * nin[1] > 0;
+    rs.push(Math.max(4, cs[i].r + (towardNormal ? -off : off)));
+  }
   let d = `M ${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length - 1; i++) {
     const [px, py] = pts[i - 1];
     const [x, y] = pts[i];
     const [nx, ny] = pts[i + 1];
-    const rad = Math.min(r, Math.hypot(x - px, y - py) / 2, Math.hypot(nx - x, ny - y) / 2);
+    const rad = Math.min(rs[i], Math.hypot(x - px, y - py) / 2, Math.hypot(nx - x, ny - y) / 2);
     const ax = x - Math.sign(x - px) * rad;
     const ay = y - Math.sign(y - py) * rad;
     const bx = x + Math.sign(nx - x) * rad;
     const by = y + Math.sign(ny - y) * rad;
-    d += ` L ${ax} ${ay} Q ${x} ${y} ${bx} ${by}`;
+    // a cubic with handles at 55% of the radius draws a round quarter circle
+    const k = 0.5523;
+    d += ` L ${ax} ${ay} C ${ax + (x - ax) * k} ${ay + (y - ay) * k} ${bx + (x - bx) * k} ${by + (y - by) * k} ${bx} ${by}`;
   }
   const last = pts[pts.length - 1];
   return d + ` L ${last[0]} ${last[1]}`;
 }
-
-/*
- * UDITO's use-case lines, rebuilt around these cards:
- * - two parallel wires, the second offset 18px right and 18px up (UDITO: l2 = l1 + (18, -18)),
- *   with corner radius 24 on the inner wire and 36 on the outer one;
- * - they enter off the right edge above the first card, step down beside each card without
- *   crossing its text, cross over in the gaps, and leave on the left through a 170px fade;
- * - a lane runs down a card's right side while the line arrives from its right, otherwise its left side.
- */
-const PAIR = 18;
-const R_INNER = 24;
-const R_OUTER = 36;
-const LANE_RIGHT = 44; // gap between a card's text and a lane on its right
-const LANE_LEFT = 74; // gap between a card's left edge and a lane on its left (clears the marker)
 
 function buildPaths(section: HTMLElement): { d1: string; d2: string; w: number; h: number } | null {
   const cards = Array.from(section.querySelectorAll<HTMLElement>(".uc"));
@@ -47,33 +73,44 @@ function buildPaths(section: HTMLElement): { d1: string; d2: string; w: number; 
   const boxes = cards.map((c) => {
     const r = c.getBoundingClientRect();
     // right edge of the actual text, not of the block boxes
+    let right = r.left - sr.left;
+    const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
-    range.selectNodeContents(c);
-    const right = range.getBoundingClientRect().right - sr.left;
+    for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+      if (!t.textContent?.trim()) continue;
+      range.selectNodeContents(t);
+      for (const rect of Array.from(range.getClientRects())) right = Math.max(right, rect.right - sr.left);
+    }
     let top = 0;
     for (let el: HTMLElement | null = c; el && el !== section; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
     return { left: r.left - sr.left, right, top, bottom: top + c.offsetHeight };
   });
-  // Like UDITO: while the line arrives from the right of a card, it drops down that card's right side;
-  // once it is already left of a card, it drops down the left side instead.
+
+  const n = boxes.length;
+  const last = boxes[n - 1];
+  const wrapX = last.right + WRAP_RIGHT;
+  const wrap = wrapX < w - 40;
   const lanes: number[] = [];
   let prev = w + 40;
-  for (const b of boxes) {
-    const lane = prev > b.right + LANE_RIGHT ? Math.min(w - 40, b.right + LANE_RIGHT) : Math.max(24, b.left - LANE_LEFT);
+  boxes.forEach((b, i) => {
+    let lane: number;
+    if (i === n - 1 && wrap) lane = wrapX;
+    else lane = prev > b.right + LANE_RIGHT ? Math.min(w - 40, b.right + LANE_RIGHT) : Math.max(24, b.left - LANE_LEFT);
     lanes.push(lane);
     prev = lane;
-  }
-  const pts: Pt[] = [];
+  });
+
+  const cs: Corner[] = [];
   const entry = boxes[0].top - Math.min(130, boxes[0].top * 0.5);
-  pts.push([w + 40, entry], [lanes[0], entry]);
-  for (let i = 0; i < boxes.length - 1; i++) {
+  cs.push({ p: [w + 40, entry], r: 0 }, { p: [lanes[0], entry], r: R_STEP });
+  for (let i = 0; i < n - 1; i++) {
     const mid = (boxes[i].bottom + boxes[i + 1].top) / 2;
-    pts.push([lanes[i], mid], [lanes[i + 1], mid]);
+    const toWrap = i + 1 === n - 1 && wrap;
+    cs.push({ p: [lanes[i], mid], r: R_STEP }, { p: [lanes[i + 1], mid], r: toWrap ? R_WRAP : R_STEP });
   }
-  const tail = Math.min(h - 30, boxes[boxes.length - 1].bottom + 90);
-  pts.push([lanes[lanes.length - 1], tail], [40, tail]);
-  const outer = pts.map(([x, y], i) => [i === 0 ? x : i === pts.length - 1 ? x : x + PAIR, y - PAIR] as Pt);
-  return { d1: rounded(pts, R_INNER), d2: rounded(outer, R_OUTER), w, h };
+  const tail = Math.min(h - 40, last.bottom + WRAP_BELOW);
+  cs.push({ p: [lanes[n - 1], tail], r: wrap ? R_WRAP : R_STEP }, { p: [-40, tail], r: 0 });
+  return { d1: offsetPath(cs, -GAP / 2), d2: offsetPath(cs, GAP / 2), w, h };
 }
 
 export function ExperienceFlow() {
@@ -103,11 +140,7 @@ export function ExperienceFlow() {
 
   useEffect(() => {
     if (!svg.current || !geo) return;
-    return flowLines(
-      svg.current,
-      (r) => Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / Math.max(1, r.height - innerHeight * 0.3))),
-      { fromStart: true }
-    );
+    return scrollTracer(svg.current);
   }, [geo]);
 
   return (

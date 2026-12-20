@@ -213,3 +213,113 @@ export function loopLines(svg: SVGSVGElement): () => void {
     io.disconnect();
   };
 }
+
+/**
+ * Scroll-locked tracers: the bright segment on each .d1/.d2 path stays level with a reading line
+ * in the viewport (60% down), so it moves with the scroll instead of racing ahead of it.
+ * Vertical runs advance one pixel per pixel scrolled; horizontal runs are spread over less
+ * scroll (hWeight) so a long crossing doesn't stall, and the whole path is stretched to finish
+ * as the reading line reaches the end of the path. Off-screen stretches cost no scroll.
+ */
+export function scrollTracer(
+  svg: SVGSVGElement,
+  opts: { read?: number; hWeight?: number; seg?: number; lead?: number; ease?: number } = {}
+): () => void {
+  const READ = opts.read ?? 0.6;
+  const HW = opts.hWeight ?? 0.3;
+  const SEG = opts.seg ?? 300;
+  const LEAD = opts.lead ?? 150;
+  const EASE = opts.ease ?? 5;
+  const tracers = Array.from(svg.querySelectorAll<SVGPathElement>(".d1, .d2"));
+  if (!tracers.length) return () => {};
+  const lens = tracers.map((p) => p.getTotalLength());
+  tracers.forEach((p, i) => {
+    p.style.strokeDasharray = `${SEG} ${lens[i] + SEG}`;
+    p.style.strokeDashoffset = `${SEG}`;
+  });
+  if (prefersReduced()) return () => {};
+
+  type Map = { len: number[]; eff: number[]; ys: number[]; E: number; y0: number; y1: number; l0: number };
+  let maps: Map[] = [];
+  let sizeKey = "";
+
+  function sample() {
+    const r = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const sx = vb && vb.width ? r.width / vb.width : 1;
+    const sy = vb && vb.height ? r.height / vb.height : 1;
+    const maxX = window.innerWidth - r.left + 10; // screen right edge, in svg-relative px
+    maps = tracers.map((p, i) => {
+      const L = lens[i];
+      const N = Math.max(240, Math.ceil(L / 6));
+      const len: number[] = [];
+      const eff: number[] = [];
+      const ys: number[] = [];
+      let e = 0;
+      let prev: DOMPoint | null = null;
+      let l0 = -1;
+      for (let k = 0; k <= N; k++) {
+        const l = (L * k) / N;
+        const pt = p.getPointAtLength(l);
+        const visible = pt.x * sx <= maxX;
+        if (prev && visible) {
+          e += Math.abs(pt.y - prev.y) * sy + HW * Math.abs(pt.x - prev.x) * sx;
+          if (l0 < 0) l0 = l;
+        }
+        prev = pt;
+        len.push(l);
+        eff.push(e);
+        ys.push(pt.y * sy);
+      }
+      if (l0 < 0) l0 = 0;
+      const firstVis = len.findIndex((l) => l >= l0);
+      return { len, eff, ys, E: e, y0: ys[Math.max(0, firstVis)], y1: ys[ys.length - 1], l0 };
+    });
+  }
+
+  // effort -> length along the path
+  function lengthAt(m: Map, e: number): number {
+    if (e <= 0) return m.l0;
+    if (e >= m.E) return m.len[m.len.length - 1];
+    let lo = 0;
+    let hi = m.eff.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (m.eff[mid] < e) lo = mid;
+      else hi = mid;
+    }
+    const span = m.eff[hi] - m.eff[lo] || 1;
+    return m.len[lo] + ((e - m.eff[lo]) / span) * (m.len[hi] - m.len[lo]);
+  }
+
+  const cur = tracers.map(() => 0);
+  let lastTs = 0;
+  let raf = 0;
+  const tick = (ts: number) => {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000) || 0;
+    lastTs = ts;
+    const r = svg.getBoundingClientRect();
+    const key = `${Math.round(r.width)}x${Math.round(r.height)}x${window.innerWidth}`;
+    if (key !== sizeKey) {
+      sizeKey = key;
+      sample();
+    }
+    const readY = window.innerHeight * READ - r.top;
+    tracers.forEach((p, i) => {
+      const m = maps[i];
+      const span = Math.max(1, m.y1 - m.y0);
+      const t = (readY - m.y0) / span;
+      let target: number;
+      if (t <= 0) target = m.l0;
+      else if (t < 1) target = lengthAt(m, t * m.E);
+      else target = m.len[m.len.length - 1] + (t - 1) * span * 1.5; // run out through the fade
+      target = Math.min(target, lens[i] + SEG + 300);
+      cur[i] += (target - cur[i]) * Math.min(1, EASE * dt);
+      const head = cur[i] - (p.classList.contains("d2") ? LEAD : 0);
+      p.style.strokeDashoffset = `${SEG - head}`;
+    });
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(raf);
+}
