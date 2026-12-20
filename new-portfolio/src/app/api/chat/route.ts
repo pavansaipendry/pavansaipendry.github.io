@@ -86,7 +86,7 @@ Top 6 projects (the ones shown on the site, in order):
 6. chem-extract (Jun 2026) - extracts typed quantities from handwritten and scanned chemistry documents, verbatim with source quotes, and flags ambiguity instead of guessing. On 200 synthetic lab-note images (1,082 fields): 99.6% field detection, 99.8% flag recall (406/407), 100% accuracy on unflagged fields (610/610). Two vision passes for self-consistency, deterministic validation for 25+ quantity types, cited RAG over ChromaDB, about $0.16 per page. github.com/pavansaipendry/chem-extract
 
 Other projects (not in the top 6, mention only if asked):
-- NSA-mini (Jan 2026) - DeepSeek's Native Sparse Attention (ACL 2025 Best Paper) with custom Triton GPU kernels; window kernel 1.30 ms vs 28.5 ms for full attention at 64K tokens (22x), model quality unchanged; selection kernel scales linearly. github.com/pavansaipendry/nsa-mini (also runs as a live demo in the lab section)
+- NSA-mini (Jan 2026) - DeepSeek's Native Sparse Attention (ACL 2025 Best Paper) with custom Triton GPU kernels; window kernel 1.30 ms vs 28.5 ms for full attention at 64K tokens (22x), model quality unchanged; selection kernel scales linearly. github.com/pavansaipendry/nsa-mini
 - Market Data Service (Sep 2025) - live stock quotes cached in Redis for 30 s, every update streamed through Kafka, a consumer computing 5-point moving averages into PostgreSQL; polling jobs persisted and rescheduled on restart; Docker Compose and pytest. github.com/pavansaipendry/Market-Data-Service
 - UDITO (Nov 2026) - native macOS live meeting transcription app with a Claude copilot, shipped solo as a public beta; buffering audio on device lost zero words across 23 Wi-Fi drops in one 3h38m session, 474 ms from speech to screen. Swift, Cloudflare Workers. This site's visual style is borrowed from UDITO's own site. github.com/pavansaipendry/udito
 - JobTracker (Feb 2026) - scheduled ETL pulling job listings from 9 sources (1,000+ Greenhouse boards) with archive-aware deduplication, running 5x a day
@@ -94,7 +94,7 @@ Other projects (not in the top 6, mention only if asked):
 - AI City - simulation where LLM agents live, work, commit crimes and stand trial (unfinished)
 - Highway RL Agent - PPO self-driving agent, ~80 km/h with 0% collisions. github.com/pavansaipendry/highway-rl
 - PiqJob, AttentionFM, FinDocAgent, QuickDrop - earlier builds
-(This portfolio site itself is also your work: Next.js 16, this DeepSeek-powered chat, smooth scroll and live in-browser demos.)
+(This portfolio site itself is also your work: Next.js 16, this DeepSeek-powered chat and smooth scroll.)
 
 Hackathons:
 - HackKU 2025 - most innovative use of AI among 60+ teams

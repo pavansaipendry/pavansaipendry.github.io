@@ -12,7 +12,6 @@ export const siteConfig = {
 export const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
-  { label: "Lab", href: "#lab" },
   { label: "Research", href: "#research" },
   { label: "Contact", href: "#contact" },
 ];
@@ -157,19 +156,6 @@ export const projects: Project[] = [
       "Pulls exact quantities out of handwritten and scanned chemistry notes, quoting the source for each one, and flags anything unclear instead of guessing. On 200 test pages it flagged 406 of the 407 unclear fields and got every unflagged field right, for about $0.16 a page.",
     tags: ["Python", "Vision models", "RAG", "ChromaDB"],
     github: "https://github.com/pavansaipendry/chem-extract",
-  },
-];
-
-/* Projects shown only as live demos in the lab, not in the top 6. */
-export const labProjects: Project[] = [
-  {
-    number: "",
-    title: "NSA-mini",
-    date: "2026",
-    description:
-      "DeepSeek's Native Sparse Attention (ACL 2025 Best Paper) rebuilt with my own GPU kernels. At 64K tokens the key kernel runs 22x faster than full attention, with model quality unchanged.",
-    tags: ["Python", "Triton", "CUDA", "PyTorch"],
-    github: "https://github.com/pavansaipendry/nsa-mini",
   },
 ];
 

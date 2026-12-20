@@ -87,7 +87,6 @@ export function CommandPalette() {
     { id: "about", label: "About", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#about"), keywords: "about me" },
     { id: "experience", label: "Experience", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#experience"), keywords: "experience work job" },
     { id: "projects", label: "Work", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#work"), keywords: "projects portfolio work" },
-    { id: "lab", label: "The lab", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#lab"), keywords: "lab demos live" },
     { id: "skills", label: "Skills & Tools", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#skills"), keywords: "skills tools tech stack education" },
     { id: "research", label: "Research & Publications", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#research"), keywords: "research publications papers" },
     { id: "contact", label: "Contact", section: "Navigate", icon: <NavIcon />, action: () => scrollToSection("#contact"), keywords: "contact email reach" },

@@ -8,7 +8,6 @@ import { Hero } from "@/components/udito/Hero";
 import { Foundation } from "@/components/udito/Foundation";
 import { Numbers } from "@/components/udito/Numbers";
 import { PixBand } from "@/components/udito/PixBand";
-import { Lab } from "@/components/udito/Lab";
 import { WorkRail } from "@/components/udito/WorkRail";
 import { AboutBand } from "@/components/udito/AboutBand";
 import { ExperienceFlow } from "@/components/udito/ExperienceFlow";
@@ -33,9 +32,6 @@ export default function Home() {
           <Numbers />
           <ExperienceFlow />
           <WorkRail />
-          <PixBand />
-          <Lab />
-          <PixBand variant="rev" />
           <AboutBand />
           <PixBand variant="wht" />
           <Research />
