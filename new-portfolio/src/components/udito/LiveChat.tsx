@@ -65,6 +65,8 @@ export function LiveChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Signed note from the server that lets follow-ups reuse cached answers.
+  const cacheToken = useRef<string | null>(null);
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -86,11 +88,13 @@ export function LiveChat() {
       setMessages((prev) => [...prev, { role: "user", content: trimmed }, { role: "assistant", content: "" }]);
       setInput("");
       setLoading(true);
+      const token = cacheToken.current;
+      cacheToken.current = null;
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: trimmed, history }),
+          body: JSON.stringify({ message: trimmed, history, cacheToken: token }),
         });
         if (!res.ok || !res.body) {
           const body = await res.json().catch(() => null);
@@ -116,6 +120,7 @@ export function LiveChat() {
                 return;
               }
               if (parsed.text) setLast(parsed.text, true);
+              if (typeof parsed.cache === "string") cacheToken.current = parsed.cache;
             } catch {
               /* partial line */
             }

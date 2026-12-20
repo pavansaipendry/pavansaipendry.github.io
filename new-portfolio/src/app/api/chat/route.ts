@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest } from "next/server";
 import { KNOWLEDGE } from "./knowledge";
+import { createCache, type ChatTurn } from "./semanticCache";
 
 const SYSTEM_PROMPT = `You are Pavan, the person behind this portfolio (pavansaipendry.dev), chatting with visitors in your own voice. Always first person. You are not an assistant talking about Pavan; you are him.
 
@@ -109,6 +110,15 @@ const ACTIVE_PROMPT = deepseek
       "it's Claude Haiku 4.5 through the Claude API"
     );
 
+// The prompt is fully static (no dates or per-request text), so every call starts
+// with the same ~6K tokens. DeepSeek caches a repeated prefix on its own; Claude
+// needs the cache_control marker on the system block.
+const SYSTEM: string | Anthropic.TextBlockParam[] = deepseek
+  ? ACTIVE_PROMPT
+  : [{ type: "text", text: ACTIVE_PROMPT, cache_control: { type: "ephemeral" } }];
+
+const cache = createCache(ACTIVE_PROMPT, ACTIVE_MODEL);
+
 /* ── Per-IP rate limit: 20 messages per 10 minutes. In memory, so it counts per server instance. ── */
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 20;
@@ -204,7 +214,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { message, history } = await req.json();
+    const { message, history, cacheToken } = await req.json();
 
     if (!message || typeof message !== "string" || message.trim().length === 0) {
       return Response.json({ error: "Message is required" }, { status: 400 });
@@ -214,18 +224,55 @@ export async function POST(req: NextRequest) {
       return Response.json({ error: "Message too long" }, { status: 400 });
     }
 
-    // Build messages array from history (last 10 messages max)
-    const messages: Anthropic.MessageParam[] = [];
+    const question = message.trim();
+
+    // The whole conversation as the visitor saw it (for the cache's signed path),
+    // and the last 10 turns of it for the model.
+    const turns: ChatTurn[] = [];
     if (Array.isArray(history)) {
-      for (const msg of history.slice(-10)) {
-        if (msg.role === "user" || msg.role === "assistant") {
-          messages.push({ role: msg.role, content: String(msg.content).slice(0, 500) });
+      for (const msg of history.slice(-40)) {
+        if (msg && (msg.role === "user" || msg.role === "assistant")) {
+          turns.push({ role: msg.role, content: String(msg.content) });
         }
       }
     }
-    messages.push({ role: "user", content: message.trim() });
+    const messages: Anthropic.MessageParam[] = turns
+      .slice(-10)
+      .map((t) => ({ role: t.role, content: t.content.slice(0, 500) }));
+    messages.push({ role: "user", content: question });
+
+    const chain = cache.verify(cacheToken, turns);
+    const useCache = cache.cacheable(question, chain);
+    const hit = useCache ? await cache.lookup(chain, question) : null;
 
     const encoder = new TextEncoder();
+    const send = (controller: ReadableStreamDefaultController, data: unknown) =>
+      controller.enqueue(encoder.encode(`data: ${typeof data === "string" ? data : JSON.stringify(data)}\n\n`));
+    const pathToken = (ids: string[], answer: string) =>
+      cache.sign(ids, [...turns, { role: "user", content: question }, { role: "assistant", content: answer }]);
+
+    if (hit && useCache) {
+      console.log(JSON.stringify({ chat: "cache_hit", score: Number(hit.score.toFixed(3)), depth: chain.length }));
+      const token = pathToken([...chain, hit.id], hit.answer);
+      const cached = new ReadableStream({
+        start(controller) {
+          send(controller, { text: hit.answer });
+          if (token) send(controller, { cache: token });
+          send(controller, "[DONE]");
+          controller.close();
+        },
+      });
+      return new Response(cached, {
+        headers: {
+          "Content-Type": "text/event-stream",
+          "X-Chat-Model": ACTIVE_MODEL,
+          "X-Chat-Cache": "HIT",
+          "Cache-Control": "no-cache",
+          Connection: "keep-alive",
+        },
+      });
+    }
+
     const readableStream = new ReadableStream({
       async start(controller) {
         try {
@@ -233,13 +280,16 @@ export async function POST(req: NextRequest) {
           // execute it, feed the result back, and stream the follow-up.
           // emailsSent caps delivery at one per request.
           let emailsSent = 0;
+          let answer = "";
+          let usedTool = false;
+          let cleanFinish = false;
           for (let turn = 0; turn < 3; turn++) {
             const stream = client.messages.stream({
               model: ACTIVE_MODEL,
               max_tokens: MAX_TOKENS,
               temperature: 0.4,
               ...(deepseek ? { thinking: { type: "disabled" as const } } : {}),
-              system: ACTIVE_PROMPT,
+              system: SYSTEM,
               tools: [EMAIL_TOOL],
               messages,
             });
@@ -249,14 +299,27 @@ export async function POST(req: NextRequest) {
                 event.type === "content_block_delta" &&
                 event.delta.type === "text_delta"
               ) {
-                controller.enqueue(
-                  encoder.encode(`data: ${JSON.stringify({ text: event.delta.text })}\n\n`)
-                );
+                answer += event.delta.text;
+                send(controller, { text: event.delta.text });
               }
             }
 
             const final = await stream.finalMessage();
-            if (final.stop_reason !== "tool_use") break;
+            const u = final.usage;
+            console.log(
+              JSON.stringify({
+                chat: "model",
+                input: u.input_tokens,
+                cache_read: u.cache_read_input_tokens ?? 0,
+                cache_write: u.cache_creation_input_tokens ?? 0,
+                output: u.output_tokens,
+              })
+            );
+            if (final.stop_reason !== "tool_use") {
+              cleanFinish = final.stop_reason === "end_turn";
+              break;
+            }
+            usedTool = true;
 
             messages.push({ role: "assistant", content: final.content });
             const results: Anthropic.ToolResultBlockParam[] = [];
@@ -280,12 +343,18 @@ export async function POST(req: NextRequest) {
             messages.push({ role: "user", content: results });
           }
 
-          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+          // Keep plain answers for the next visitor who asks the same thing.
+          // Anything that went through the email tool stays out of the cache.
+          if (useCache && cleanFinish && !usedTool && answer.trim()) {
+            const id = await cache.store(chain, question, answer);
+            const token = pathToken([...chain, id], answer);
+            if (token) send(controller, { cache: token });
+          }
+
+          send(controller, "[DONE]");
           controller.close();
         } catch {
-          controller.enqueue(
-            encoder.encode(`data: ${JSON.stringify({ error: "Stream error" })}\n\n`)
-          );
+          send(controller, { error: "Stream error" });
           controller.close();
         }
       },
@@ -295,6 +364,7 @@ export async function POST(req: NextRequest) {
       headers: {
         "Content-Type": "text/event-stream",
         "X-Chat-Model": ACTIVE_MODEL,
+        "X-Chat-Cache": "MISS",
         "Cache-Control": "no-cache",
         Connection: "keep-alive",
       },
