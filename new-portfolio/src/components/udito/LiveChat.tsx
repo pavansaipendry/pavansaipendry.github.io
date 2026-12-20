@@ -65,12 +65,31 @@ export function LiveChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   // Signed note from the server that lets follow-ups reuse cached answers.
   const cacheToken = useRef<string | null>(null);
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [messages, loading]);
+
+  // Keep the text box ready for the next message. On a mouse/trackpad device it
+  // always takes focus back; on a touch-first phone it only keeps focus it already had, so the
+  // keyboard never pops up over a reply on its own.
+  const focusInput = useCallback(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    const touchFirst = window.matchMedia?.("(pointer: coarse)").matches;
+    if (!touchFirst || document.activeElement === el) el.focus({ preventScroll: true });
+  }, []);
+
+  // Give focus back when a reply finishes (not on page load, so the page's own
+  // keyboard scrolling keeps working until someone uses the chat).
+  const wasLoading = useRef(false);
+  useEffect(() => {
+    if (wasLoading.current && !loading) focusInput();
+    wasLoading.current = loading;
+  }, [loading, focusInput]);
 
   const setLast = (content: string, append = false) =>
     setMessages((prev) => {
@@ -145,7 +164,7 @@ export function LiveChat() {
             </p>
             <div className="starters">
               {STARTERS.map((s) => (
-                <button key={s} type="button" onClick={() => send(s)}>
+                <button key={s} type="button" onClick={() => { send(s); focusInput(); }}>
                   {s}
                 </button>
               ))}
@@ -166,14 +185,16 @@ export function LiveChat() {
         onSubmit={(e) => {
           e.preventDefault();
           send(input);
+          focusInput();
         }}
       >
         <input
+          ref={inputRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask me anything..."
           aria-label="Your message"
-          disabled={loading}
+          autoComplete="off"
         />
         <button type="submit" className="btn small" disabled={loading || !input.trim()} aria-label="Send">
           Send
