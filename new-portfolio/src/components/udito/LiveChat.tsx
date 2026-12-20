@@ -27,29 +27,35 @@ function Inline({ text }: { text: string }) {
 }
 
 function RenderMarkdown({ text }: { text: string }) {
-  const lines = text.split("\n");
+  // blank lines split paragraphs; "- " lines stay as a list (only used when a visitor asks for one)
+  const paras = text.replace(/\r/g, "").split(/\n{2,}/).filter((p) => p.trim() !== "");
   return (
-    <span>
-      {lines.map((line, li) => {
-        if (line.startsWith("- ") || line.startsWith("• ")) {
+    <>
+      {paras.map((para, pi) => {
+        const lines = para.split("\n");
+        if (lines.every((l) => /^\s*[-•] /.test(l))) {
           return (
-            <span key={li} style={{ display: "flex", gap: 8, marginTop: 4 }}>
-              <span aria-hidden="true">▪</span>
-              <span>
-                <Inline text={line.slice(2)} />
-              </span>
-            </span>
+            <ul key={pi}>
+              {lines.map((l, li) => (
+                <li key={li}>
+                  <Inline text={l.replace(/^\s*[-•] /, "")} />
+                </li>
+              ))}
+            </ul>
           );
         }
         return (
-          <span key={li}>
-            {li > 0 && line === "" ? <br /> : null}
-            <Inline text={line} />
-            {li < lines.length - 1 && line !== "" ? " " : null}
-          </span>
+          <p key={pi}>
+            {lines.map((l, li) => (
+              <span key={li}>
+                {li > 0 ? <br /> : null}
+                <Inline text={l} />
+              </span>
+            ))}
+          </p>
         );
       })}
-    </span>
+    </>
   );
 }
 
@@ -142,12 +148,11 @@ export function LiveChat() {
           </>
         ) : (
           messages.map((m, i) => (
-            <div key={i} className="msg">
-              <span className={`who ${m.role === "user" ? "you" : "them"}`}>{m.role === "user" ? "You" : "Pavan"}</span>
-              <span>
+            <div key={i} className={`msg ${m.role === "user" ? "me" : "them"}`}>
+              <div className="bubble">
                 {m.content ? <RenderMarkdown text={m.content} /> : null}
                 {loading && i === messages.length - 1 && m.role === "assistant" ? <span className="caret" /> : null}
-              </span>
+              </div>
             </div>
           ))
         )}

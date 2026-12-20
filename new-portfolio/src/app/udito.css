@@ -1423,32 +1423,49 @@ body {
   border-color: var(--white);
   background: rgba(255, 255, 255, 0.06);
 }
+/* message bubbles: visitor on the right in the site's blue, Pavan on the left in soft gray */
 .chat .msg {
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  margin-top: 14px;
+  margin-top: 18px;
 }
 .chat .msg:first-child {
   margin-top: 0;
 }
-.chat .msg .who {
-  flex: none;
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 999px;
-  margin-top: 3px;
+.chat .msg.me {
+  justify-content: flex-end;
 }
-.chat .msg .who.you {
-  background: rgba(64, 140, 255, 0.18);
-  color: #7fb2ff;
+.chat .msg.them {
+  justify-content: flex-start;
 }
-.chat .msg .who.them {
-  background: rgba(255, 159, 67, 0.16);
-  color: #ffb36b;
+.chat .bubble {
+  max-width: 86%;
+  padding: 11px 16px;
+  border-radius: 20px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.chat .msg.me .bubble {
+  background: var(--blue);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+.chat .msg.them .bubble {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8eaf0;
+  border-bottom-left-radius: 6px;
+}
+.chat .bubble p + p,
+.chat .bubble p + ul,
+.chat .bubble ul + p {
+  margin-top: 10px;
+}
+.chat .bubble ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+.chat .bubble li + li {
+  margin-top: 4px;
 }
 .chat .msg strong {
   color: #fff;
