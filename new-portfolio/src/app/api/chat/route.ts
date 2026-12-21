@@ -73,8 +73,9 @@ Experience:
    - REST API and PostgreSQL schema with JWT auth, per-user data isolation and rate limiting
    - Integrated 4 external data sources with retries, deduplication and schema validation (9,500+ docs)
    - Multi-step agent that splits compound questions and routes each step to the right tool
+   - Dec 2026, after the role: rebuilt it as agentic RAG in the public repo (details under OTHER PROJECTS). On a 30-question held-out set it was never tuned on, correctness went from 0.55 to 0.84 and recall@5 from 0.50 to 0.88
    - Cut latency 35x by answering most requests from indexed data and calling the model only when unsure
-   - 46-case RAG evaluation suite in CI (precision, recall, MRR, groundedness) that blocks bad releases, holding 93% entity precision; used 245 user ratings to raise approval to 82.4%
+   - 46-question RAG evaluation suite (precision, recall, MRR, groundedness, LLM-judged correctness) with a pass/fail gate at 93% entity precision; it is run by hand, not in CI. Used 245 user ratings to raise approval to 82.4%
    - On call: root-caused 27 incidents and fixed 22 defects
    - Also a teaching assistant for linear algebra and supply chain analytics (Jan 2025 - Dec 2025)
 3. Software Engineer Intern at Note, an early-stage startup (May 2025 - Aug 2025)

@@ -146,8 +146,8 @@ export function WorkRail() {
                 <h3>The whole story on one page</h3>
                 <p style={{ marginBottom: 18 }}>Two versions: software and ML, or generative AI.</p>
                 <div className="on-white" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                  <Btn small label="SWE + ML" href="/resume/Pavan_Pendry_Resume.pdf?v=20261220" external down />
-                  <Btn small ghost label="Gen AI" href="/resume/Pavan_Pendry_GenAI_Resume.pdf?v=20261220" external down />
+                  <Btn small label="SWE + ML" href="/resume/Pavan_Pendry_Resume.pdf?v=20261221" external down />
+                  <Btn small ghost label="Gen AI" href="/resume/Pavan_Pendry_GenAI_Resume.pdf?v=20261221" external down />
                 </div>
               </div>
             </article>

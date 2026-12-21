@@ -97,8 +97,8 @@ export function CommandPalette() {
     { id: "babyjay", label: "BabyJay", section: "Links", icon: <LinkIcon />, action: () => { setOpen(false); window.open("https://babyjay.bot", "_blank"); }, keywords: "babyjay bot assistant" },
     // Actions
     { id: "top", label: "Scroll to Top", section: "Actions", icon: <ArrowUpIcon />, action: () => { setOpen(false); lenisScrollTo("top", { duration: 2, lock: true, easing: (t: number) => 1 - Math.pow(1 - t, 4) }); }, keywords: "scroll top home" },
-    { id: "resume", label: "Download Resume (SWE + ML)", section: "Actions", icon: <DownloadIcon />, action: () => { setOpen(false); window.open("/resume/Pavan_Pendry_Resume.pdf?v=20261220", "_blank"); }, keywords: "resume download cv software ml" },
-    { id: "resume-genai", label: "Download Resume (Gen AI)", section: "Actions", icon: <DownloadIcon />, action: () => { setOpen(false); window.open("/resume/Pavan_Pendry_GenAI_Resume.pdf?v=20261220", "_blank"); }, keywords: "resume download cv genai llm" },
+    { id: "resume", label: "Download Resume (SWE + ML)", section: "Actions", icon: <DownloadIcon />, action: () => { setOpen(false); window.open("/resume/Pavan_Pendry_Resume.pdf?v=20261221", "_blank"); }, keywords: "resume download cv software ml" },
+    { id: "resume-genai", label: "Download Resume (Gen AI)", section: "Actions", icon: <DownloadIcon />, action: () => { setOpen(false); window.open("/resume/Pavan_Pendry_GenAI_Resume.pdf?v=20261221", "_blank"); }, keywords: "resume download cv genai llm" },
   ];
 
   const filtered = query

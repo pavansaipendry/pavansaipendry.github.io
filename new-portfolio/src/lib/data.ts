@@ -72,8 +72,8 @@ export const experiences = [
     liveUrl: "https://babyjay.bot",
     githubUrl: "https://github.com/pavansaipendry/BabyJay",
     description:
-      "Owned BabyJay, a production AI assistant used across 7,300+ courses, end to end, from design to on-call. Designed the REST API and PostgreSQL schema with JWT auth and per-user data isolation, pulled 4 unreliable data sources into 9,500+ documents with retries and validation, cut latency 35x, gated every release with a 46-case regression suite in CI, and root-caused 27 production incidents.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "AWS", "RAG", "CI/CD"],
+      "Owned BabyJay, a production AI assistant used across 7,300+ courses, end to end, from design to on-call. Designed the REST API and PostgreSQL schema with JWT auth and per-user data isolation, pulled 4 unreliable data sources into 9,500+ documents with retries and validation, cut latency 35x, and root-caused 27 production incidents. In Dec 2026 I rebuilt it as agentic RAG: on a held-out set it was never tuned on, correctness went from 0.55 to 0.84.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "AWS", "RAG", "LangGraph"],
   },
   {
     title: "Software Engineer Intern",
